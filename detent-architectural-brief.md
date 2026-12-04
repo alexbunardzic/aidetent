@@ -7,6 +7,8 @@
 **Document type:** architectural brief (intent + boundaries). The agency owns detailed design.
 **Status:** for implementation scoping.
 
+> **Note:** The implementing agency is a set of AI coding agents. They built Detent from this brief, test-first, under the role prompts in [`prompts/`](./prompts/).
+
 ---
 
 ## 1. What this document is, and is not
