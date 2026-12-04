@@ -4,6 +4,8 @@
 
 Detent compares a sealed baseline of your specification artifacts against a proposed candidate and emits a verdict on whether the encoded guarantees were **strengthened, preserved, or silently weakened** — and whether protected meta-information was **altered without authorization**. It blocks the change when guarantees erode or protected knowledge is touched without sign-off.
 
+[Watch the overview video (1:42)](https://aidetent.com/detent-promo.mp4)
+
 > **Status: in development.** `detent check` runs against a real git repository and blocks unauthorized changes to protected prose files. `classify` currently compares seals; strength grading is not built yet. A GitHub Action runs the check on pull requests and a pre-commit hook runs it on staged changes; the `PreToolUse` trigger is not built yet. See [Status](#status) before opening issues.
 
 ---
