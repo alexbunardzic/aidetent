@@ -39,9 +39,4 @@ runs:
         BASELINE: ${{ inputs.baseline }}
         CANDIDATE: ${{ inputs.candidate }}
         FORMAT: ${{ inputs.format }}
-      run: >
-        node "$GITHUB_ACTION_PATH/dist/src/cli/main.js" check
-        --repo "$GITHUB_WORKSPACE"
-        --baseline "$BASELINE"
-        --candidate "$CANDIDATE"
-        --format "$FORMAT"
+      run: sh "$GITHUB_ACTION_PATH/action/check.sh"

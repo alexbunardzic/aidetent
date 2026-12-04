@@ -1,0 +1,10 @@
+{ "exceptions": [
+  { "identity": "action.yml",
+    "baselineSeal": "sha256:0782ab1e63ab611ff84feae7a43728978f1b6c27ce7da4a7566e840ba67defeb",
+    "candidateSeal": "sha256:a447134d62f5fb20a8a4f66352f099cd242668d9eb66f423be0b4ddd7de0429c",
+    "reason": "The Check step calls action/check.sh, which writes the verdict to the job summary." },
+  { "identity": ".detent/protected.json",
+    "baselineSeal": "sha256:7c222b8be891ee3fdc5081d0cd39acef41dd8d196bd83f917bfcd6a16698df5c",
+    "candidateSeal": "sha256:44f9d193560ced02d518d62f03fb22cc412e65b5dd7f2fde35165543a0b80418",
+    "reason": "Protects action/check.sh, which the action now runs." }
+] }
