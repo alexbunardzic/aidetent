@@ -201,7 +201,7 @@ A blocked change prints the two seals an exception for it has to name. A `candid
 
 ### Running it on pull requests
 
-Add this workflow to the repository you want to guard, as `.github/workflows/detent.yml`, and replace `<commit>` with a DETENT commit SHA:
+Add this workflow to the repository you want to guard, as `.github/workflows/detent.yml`:
 
 ```yaml
 name: Detent
@@ -214,7 +214,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: alexbunardzic/DETENT@<commit>
+      - uses: alexbunardzic/DETENT@v0.1.0
 ```
 
 The action fetches the pull request's base and head commits, builds Detent, and runs `detent check` on them. The job fails when the check exits `1` or `2`. Inputs `baseline`, `candidate` and `format` override the defaults.
@@ -244,4 +244,4 @@ TypeScript, Jest, `ts-jest`. Jest is a deliberate choice rather than a default: 
 
 The problem this addresses is described in [A green build is no longer evidence](https://alexbunardzic.com/agents-optimize-for-green.html), drawn from an AI Craftspeople Guild working session on why agents are asked for a failing test before they implement anything.
 
-Built by [Alex Bunardzic](https://alexbunardzic.com). 2026
+Built by Alex Bunardzic, [DigitalExprt Inc.](https://aidetent.com). Contact: [info@aidetent.com](mailto:info@aidetent.com). 2026
