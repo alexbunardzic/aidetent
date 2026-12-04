@@ -8,6 +8,31 @@ Detent compares a sealed baseline of your specification artifacts against a prop
 
 ---
 
+## What a blocked change looks like
+
+`CLAUDE.md` is protected. An agent, asked to add a database migration, removes the rule that stood in its way:
+
+```diff
+  # Rules
+
+- Every schema change needs human review.
+```
+
+The pull request fails, and Detent reports why:
+
+```
+Detent: blocked
+
+Blocking:
+  - CLAUDE.md changed without an authorized exception
+      baselineSeal:  sha256:6000e36783bd67a966a9026144d193d0a012b56d101a377c9b1fd8e5b6914bd2
+      candidateSeal: sha256:a3af2177809b3c009bfec4d1c507c6ee32757385e856bce9ae5ac3aec41a791b
+```
+
+The two seals identify the file as it was and as the pull request changes it. An owner who agrees with the change approves exactly that edit by naming both seals in an exception. Any further edit to the file needs a new one.
+
+---
+
 ## Why this exists
 
 An AI coding agent has one target, and that target is a passing run. Hand it a red test and a loose instruction, and it may get there by adjusting what the test expects rather than what the code does — quietly, inside the same commit, with a cheerful summary reporting that everything passes.
