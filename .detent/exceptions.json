@@ -10,5 +10,9 @@
   { "identity": "detent-architectural-brief.md",
     "baselineSeal": "sha256:508a6954875db2781ae52ff0406b08cbde6976182eb1d8ac80f310d193274d81",
     "candidateSeal": "sha256:cd8f30bf8d791a423ca2635115800f37c4270a93ffdf082370127270d088793b",
-    "reason": "Corrects the claim that no free tool protects config or records exceptions." }
+    "reason": "Corrects the claim that no free tool protects config or records exceptions." },
+  { "identity": "detent-architectural-brief.md",
+    "baselineSeal": "sha256:cd8f30bf8d791a423ca2635115800f37c4270a93ffdf082370127270d088793b",
+    "candidateSeal": "sha256:234b48c67dbee58206cd9ee6fe9fc4267349ef9c47adb442cf60169e7f4f8866",
+    "reason": "Notes that the implementing agency is a set of AI coding agents." }
 ] }
