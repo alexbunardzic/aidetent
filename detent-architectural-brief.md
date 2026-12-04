@@ -37,7 +37,7 @@ Artifacts fall into three **classification-power tiers**. The tier determines wh
 | **Structured** | Declared constraints, config, deny-rules, thresholds, front-matter | **Partial** — some changes decidably weaken (rule removed, threshold loosened); others not | Lattice where semantics permit; `Incomparable` otherwise |
 | **Prose meta-information** | `CLAUDE.md` and other `*.md` prompt/spec/directive files | **None** — "weaker" is not machine-decidable for free text | **Govern-only** (see §4). Any unauthorized change is blocking drift. |
 
-All three tiers run through the *same oracle*, not separate systems. **The first release targets the prose tier**, then the structured tier, then the executable tier (see §10). Free tools already block agents from deleting or loosening tests at the `PreToolUse` hook; none of them protects specification files or config, records owner-approved exceptions, or measures mutation score.
+All three tiers run through the *same oracle*, not separate systems. **The first release targets the prose tier**, then the structured tier, then the executable tier (see §10). Free tools already block agents from deleting or loosening tests at an agent hook, and some also lock config and CI files or log overrides; none of the tools reviewed ties each change to a protected file to an owner-approved exception for that exact edit, checked in CI against a baseline the change cannot alter.
 
 ---
 
