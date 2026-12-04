@@ -22,5 +22,5 @@
   { "identity": "action.yml",
     "baselineSeal": "sha256:a447134d62f5fb20a8a4f66352f099cd242668d9eb66f423be0b4ddd7de0429c",
     "candidateSeal": "sha256:f04e913e696e625c664a037cb2bb95381aa777b1b5004232ab68d3a71987d937",
-    "reason": "Adds Marketplace branding (lock icon, blue)." }
+    "reason": "Runs on Node 24 with actions/setup-node@v7 and no package cache, replacing deprecated Node 20; adds Marketplace branding (lock icon, blue)." }
 ] }
