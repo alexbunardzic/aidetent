@@ -157,7 +157,7 @@ Two latency tiers, one oracle. Trigger adapters are thin wiring with no logic of
 
 Built strictly test-first: every test, including the architecture-boundary tests, is observed failing before the code that satisfies it. Each step's first failing test can be written using only already-built components or fakes, which is what makes "observe red first" honest rather than retrofitted.
 
-The order puts the prose and structured tiers ahead of tests. Free tools already block agents from deleting or loosening tests in a `PreToolUse` hook ([test-guard](https://github.com/kwangtaeko/test-guard), [assertion-guardian](https://github.com/ccdwyer/assertion-guardian)). None of them protects specification files or config, records owner-approved exceptions, or measures mutation score. Detent builds those first.
+The order puts the prose and structured tiers ahead of tests. Free tools already block agents from deleting or loosening tests in an agent hook ([test-guard](https://github.com/kwangtaeko/test-guard), [assertion-guardian](https://github.com/ccdwyer/assertion-guardian)), and some also lock config and CI files or log overrides ([guardrails](https://github.com/ws42-sites/guardrails), [speclock](https://github.com/sgroy10/speclock)). None of the tools we have reviewed ties each change to a protected file to an owner-approved exception for that exact edit, checked in CI against a baseline the change cannot alter. Detent builds that first.
 
 | # | Step | State |
 |---|---|---|

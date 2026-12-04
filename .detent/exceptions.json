@@ -6,5 +6,9 @@
   { "identity": ".detent/protected.json",
     "baselineSeal": "sha256:7c222b8be891ee3fdc5081d0cd39acef41dd8d196bd83f917bfcd6a16698df5c",
     "candidateSeal": "sha256:44f9d193560ced02d518d62f03fb22cc412e65b5dd7f2fde35165543a0b80418",
-    "reason": "Protects action/check.sh, which the action now runs." }
+    "reason": "Protects action/check.sh, which the action now runs." },
+  { "identity": "detent-architectural-brief.md",
+    "baselineSeal": "sha256:508a6954875db2781ae52ff0406b08cbde6976182eb1d8ac80f310d193274d81",
+    "candidateSeal": "sha256:cd8f30bf8d791a423ca2635115800f37c4270a93ffdf082370127270d088793b",
+    "reason": "Corrects the claim that no free tool protects config or records exceptions." }
 ] }
