@@ -3,6 +3,7 @@
   "prompts/architect.md",
   "detent-architectural-brief.md",
   "action.yml",
+  "action/check.sh",
   ".github/workflows/detent.yml",
   ".github/CODEOWNERS",
   ".detent/protected.json"
