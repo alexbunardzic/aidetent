@@ -61,7 +61,7 @@ The two seals identify the file as it was and as the pull request changes it. An
      detent:
        runs-on: ubuntu-latest
        steps:
-         - uses: actions/checkout@v4
+         - uses: actions/checkout@v7
          - uses: alexbunardzic/DETENT@v0.1.0
    ```
 
@@ -295,7 +295,7 @@ jobs:
   detent:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: alexbunardzic/DETENT@v0.1.0
 ```
 
