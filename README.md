@@ -6,7 +6,7 @@ Detent compares a sealed baseline of your specification artifacts against a prop
 
 [Watch the overview video (1:42)](https://aidetent.com/detent-promo.mp4)
 
-> **Status: in development.** `detent check` runs against a real git repository and blocks unauthorized changes to protected prose files. `classify` currently compares seals; strength grading is not built yet. A GitHub Action runs the check on pull requests and a pre-commit hook runs it on staged changes; the `PreToolUse` trigger is not built yet. See [Status](#status) before opening issues.
+> **Status: release 0.1.0.** `detent check` runs against a real git repository and blocks unauthorized changes to protected prose files. `classify` currently compares seals; strength grading is not built yet. A GitHub Action runs the check on pull requests and a pre-commit hook runs it on staged changes; the `PreToolUse` trigger is planned for 0.1.1. See [Status](#status) before opening issues.
 
 ---
 
@@ -172,7 +172,9 @@ The order puts the prose and structured tiers ahead of tests. Free tools already
 | 8 | Prose extractor — identity is the path, seal is a hash of normalized content | **Done** — SHA-256; normalizes line endings and a leading BOM only |
 | 9 | `ProtectedSetPort` + `ExceptionStorePort` adapters, fail-closed. An exception authorizes one exact change: identity + baseline seal + candidate seal. The manifest is protected by Detent; the exceptions file is protected by CODEOWNERS review | **Done** — `.detent/protected.json` is read at the baseline, `.detent/exceptions.json` at the candidate |
 | 10 | Rename handling in `classify` — same seal at a new path is `Moved`, not `Removed` + `Added` | **Done** — the match must be one-to-one; the new path is read when the candidate manifest lists it |
-| 11 | Trigger adapters — CLI, GitHub Action, pre-commit, `PreToolUse` | **Partial** — `detent check` CLI done (exit 0 allowed, 1 blocked, 2 error); GitHub Action done, on `pull_request_target`; pre-commit hook done; `PreToolUse` planned |
+| 11 | Trigger adapters — CLI, GitHub Action, pre-commit | **Done** — `detent check` CLI (exit 0 allowed, 1 blocked, 2 error); GitHub Action, on `pull_request_target`, writing the verdict to the job summary; pre-commit hook |
+| **A.1** | **Agent hook — release 0.1.1** | |
+| 11a | `PreToolUse` trigger adapter for Claude Code | Planned |
 | **B** | **Config and thresholds — release 0.2** | |
 | 12 | Strength descriptors for structured guarantees — numeric thresholds with a direction, and rule sets. `Strengthened` / `Weakened` where decidable, `Incomparable` otherwise | Planned |
 | 13 | Structured extractor — `.claude/settings.json` deny rules, Jest `coverageThreshold`, `tsconfig` strict flags, ESLint rule levels | Planned |
@@ -180,7 +182,7 @@ The order puts the prose and structured tiers ahead of tests. Free tools already
 | 14 | `MutationGatePort` (Stryker), CI tier only, scoped to test files changed in the PR | Planned |
 | 15 | Test extractor with lattice grading (AST, Jest) — recognizes strengthening, keeps identity stable across rename and move | **Deferred** — open for later |
 
-Steps 1–6 yield a fully tested differential oracle with **zero real I/O**, demonstrable on in-memory fixtures. Steps 7–11 make it real and constitute the first release: no change to a protected specification file reaches main without a recorded, owner-approved exception for that exact change.
+Steps 1–6 yield a fully tested differential oracle with **zero real I/O**, demonstrable on in-memory fixtures. Steps 7–11 make it real and constitute release 0.1.0: no change to a protected specification file reaches main without a recorded, owner-approved exception for that exact change.
 
 ---
 
