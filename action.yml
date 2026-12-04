@@ -1,5 +1,8 @@
 name: Detent
 description: Block a pull request that changes protected specification files without an authorized exception.
+branding:
+  icon: lock
+  color: blue
 
 inputs:
   baseline:

@@ -15,12 +15,12 @@
     "baselineSeal": "sha256:cd8f30bf8d791a423ca2635115800f37c4270a93ffdf082370127270d088793b",
     "candidateSeal": "sha256:234b48c67dbee58206cd9ee6fe9fc4267349ef9c47adb442cf60169e7f4f8866",
     "reason": "Notes that the implementing agency is a set of AI coding agents." },
-  { "identity": "action.yml",
-    "baselineSeal": "sha256:a447134d62f5fb20a8a4f66352f099cd242668d9eb66f423be0b4ddd7de0429c",
-    "candidateSeal": "sha256:34c1a5ea69c5fe5fb0942072d6a07b6645823e788b4c95c1c67a56fc87f425bf",
-    "reason": "Runs on Node 24 with actions/setup-node@v7 and no package cache, replacing deprecated Node 20." },
   { "identity": ".github/workflows/detent.yml",
     "baselineSeal": "sha256:e609bb48e19690e66a636786ea76311259f1aa3bf4e6277ad1fa99f885808147",
     "candidateSeal": "sha256:b60a8b0fcc4de03e2c073e48cabbeea230e9cae1607cab7e82eda11dfe2f6f1c",
-    "reason": "Uses actions/checkout@v7, which runs on Node 24." }
+    "reason": "Uses actions/checkout@v7, which runs on Node 24." },
+  { "identity": "action.yml",
+    "baselineSeal": "sha256:a447134d62f5fb20a8a4f66352f099cd242668d9eb66f423be0b4ddd7de0429c",
+    "candidateSeal": "sha256:f04e913e696e625c664a037cb2bb95381aa777b1b5004232ab68d3a71987d937",
+    "reason": "Adds Marketplace branding (lock icon, blue)." }
 ] }
