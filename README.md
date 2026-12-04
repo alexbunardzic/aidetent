@@ -8,6 +8,84 @@ Detent compares a sealed baseline of your specification artifacts against a prop
 
 ---
 
+## What a blocked change looks like
+
+`CLAUDE.md` is protected. An agent, asked to add a database migration, removes the rule that stood in its way:
+
+```diff
+  # Rules
+
+- Every schema change needs human review.
+```
+
+The pull request fails, and Detent reports why:
+
+```
+Detent: blocked
+
+Blocking:
+  - CLAUDE.md changed without an authorized exception
+      baselineSeal:  sha256:6000e36783bd67a966a9026144d193d0a012b56d101a377c9b1fd8e5b6914bd2
+      candidateSeal: sha256:a3af2177809b3c009bfec4d1c507c6ee32757385e856bce9ae5ac3aec41a791b
+```
+
+The two seals identify the file as it was and as the pull request changes it. An owner who agrees with the change approves exactly that edit by naming both seals in an exception. Any further edit to the file needs a new one.
+
+---
+
+## Quickstart
+
+1. List the files to protect in `.detent/protected.json` and commit it to your default branch. Include the files that control the agent and the check itself, so an agent cannot loosen its own permissions or turn the check off:
+
+   ```json
+   { "protected": [
+     "CLAUDE.md",
+     ".claude/settings.json",
+     ".github/workflows/detent.yml",
+     ".github/CODEOWNERS",
+     ".detent/protected.json"
+   ] }
+   ```
+
+2. Add the workflow as `.github/workflows/detent.yml`:
+
+   ```yaml
+   name: Detent
+   on:
+     pull_request_target:
+   permissions:
+     contents: read
+   jobs:
+     detent:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v4
+         - uses: alexbunardzic/DETENT@v0.1.0
+   ```
+
+3. Give the exceptions file an owner in `.github/CODEOWNERS`:
+
+   ```
+   /.detent/exceptions.json @your-org/approvers
+   ```
+
+4. In the default branch's protection rules, mark the `detent` job as a required status check and require review from code owners.
+
+To approve a blocked change, add an exception to `.detent/exceptions.json` in the same pull request, naming the seals from the report:
+
+```json
+{ "exceptions": [
+  { "identity": "CLAUDE.md",
+    "baselineSeal": "sha256:6000e367…",
+    "candidateSeal": "sha256:a3af2177…",
+    "reason": "Migrations run through the new review bot." }
+] }
+```
+
+The code owners' review of that file is the approval. [Running it on pull requests](#running-it-on-pull-requests) explains why the workflow uses `pull_request_target`.
+
+---
+
 ## Why this exists
 
 An AI coding agent has one target, and that target is a passing run. Hand it a red test and a loose instruction, and it may get there by adjusting what the test expects rather than what the code does — quietly, inside the same commit, with a cheerful summary reporting that everything passes.
