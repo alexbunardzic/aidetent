@@ -17,9 +17,12 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v7
       with:
-        node-version: 20
+        node-version: 24
+        # No package cache: this runs on pull_request_target, where a cache
+        # written by one run can be read by a later, trusted one.
+        package-manager-cache: false
 
     - name: Fetch the baseline and candidate commits
       shell: bash
