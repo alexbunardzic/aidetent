@@ -22,5 +22,9 @@
   { "identity": ".aidetent/protected.json",
     "baselineSeal": "sha256:bde9e1b5661add10f09b8ba8899ceaeb5ac403ad20813c2d9153c6c26ab399ec",
     "candidateSeal": "sha256:b762bfc08747c962e0b3fbe5e77ef56f6df775b4300cd06338cb96365d4d53d0",
-    "reason": "Moves the brief to aidetent-architectural-brief.md." }
+    "reason": "Moves the brief to aidetent-architectural-brief.md." },
+  { "identity": "prompts/architect.md",
+    "baselineSeal": "sha256:39df9eaa1138862994568f8f952ca36a2e0149569c13357f2f514c4cd94e3a08",
+    "candidateSeal": "sha256:6fccb7716a08b6dd64e85a5f2484b7412065b5b3e38d85475bdb0bfa1b5366be",
+    "reason": "Points the architect prompt at the renamed brief." }
 ] }
