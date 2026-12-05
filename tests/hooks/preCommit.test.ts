@@ -21,9 +21,9 @@ let binDir: string;
 const repos: FixtureRepo[] = [];
 
 beforeAll(() => {
-  buildDir = fs.mkdtempSync(path.join(os.tmpdir(), 'detent-build-'));
+  buildDir = fs.mkdtempSync(path.join(os.tmpdir(), 'aidetent-build-'));
   execFileSync('npx', ['tsc', '-p', ROOT, '--outDir', buildDir], { cwd: ROOT });
-  binDir = fs.mkdtempSync(path.join(os.tmpdir(), 'detent-bin-'));
+  binDir = fs.mkdtempSync(path.join(os.tmpdir(), 'aidetent-bin-'));
   const shim = path.join(binDir, 'aidetent');
   fs.writeFileSync(shim, `#!/bin/sh\nexec node "${buildDir}/src/cli/main.js" "$@"\n`);
   fs.chmodSync(shim, 0o755);
@@ -50,10 +50,10 @@ function git(repo: FixtureRepo, args: string[]): string {
     env: {
       ...process.env,
       PATH: `${binDir}${path.delimiter}${process.env.PATH}`,
-      GIT_AUTHOR_NAME: 'Detent Fixture',
-      GIT_AUTHOR_EMAIL: 'fixture@detent.invalid',
-      GIT_COMMITTER_NAME: 'Detent Fixture',
-      GIT_COMMITTER_EMAIL: 'fixture@detent.invalid',
+      GIT_AUTHOR_NAME: 'AIDetent Fixture',
+      GIT_AUTHOR_EMAIL: 'fixture@aidetent.invalid',
+      GIT_COMMITTER_NAME: 'AIDetent Fixture',
+      GIT_COMMITTER_EMAIL: 'fixture@aidetent.invalid',
     },
   });
 }

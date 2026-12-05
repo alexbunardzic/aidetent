@@ -14,15 +14,15 @@ const BASELINE = {
   [MANIFEST]: JSON.stringify({ protected: [SPEC, MANIFEST] }),
 };
 
-// The script runs Detent from $GITHUB_ACTION_PATH/dist, as the action does
-// after its build step. The suite builds Detent into a temp directory laid
+// The script runs AIDetent from $GITHUB_ACTION_PATH/dist, as the action does
+// after its build step. The suite builds AIDetent into a temp directory laid
 // out the same way.
 let actionPath: string;
 const temps: string[] = [];
 const repos: FixtureRepo[] = [];
 
 beforeAll(() => {
-  actionPath = fs.mkdtempSync(path.join(os.tmpdir(), 'detent-action-'));
+  actionPath = fs.mkdtempSync(path.join(os.tmpdir(), 'aidetent-action-'));
   execFileSync('npx', ['tsc', '-p', ROOT, '--outDir', path.join(actionPath, 'dist')], {
     cwd: ROOT,
   });
@@ -39,7 +39,7 @@ interface Run {
 }
 
 function runAction(baseline: string, candidate: string, repo: FixtureRepo): Run {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'detent-summary-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aidetent-summary-'));
   temps.push(dir);
   const summaryFile = path.join(dir, 'summary.md');
   fs.writeFileSync(summaryFile, '');

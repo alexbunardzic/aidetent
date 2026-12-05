@@ -151,7 +151,7 @@ test('an unreadable candidate manifest adds no paths, so a move is blocked as a 
     }),
     candidateProtectedSet: {
       loadProtectedPaths: (): string[] => {
-        throw new Error('Protected-set manifest .detent/protected.json at WORKTREE was not found');
+        throw new Error('Protected-set manifest .aidetent/protected.json at WORKTREE was not found');
       },
     },
   };

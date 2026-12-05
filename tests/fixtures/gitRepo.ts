@@ -13,7 +13,7 @@ export interface FixtureRepo {
 function git(dir: string, args: string[]): string {
   return execFileSync(
     'git',
-    ['-c', 'user.name=Detent Fixture', '-c', 'user.email=fixture@detent.invalid',
+    ['-c', 'user.name=AIDetent Fixture', '-c', 'user.email=fixture@aidetent.invalid',
       '-c', 'commit.gpgsign=false', ...args],
     { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
   );
@@ -21,7 +21,7 @@ function git(dir: string, args: string[]): string {
 
 // Builds a throwaway repository with one commit per snapshot in the history.
 export function fixtureRepo(history: FixtureHistory): FixtureRepo {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'detent-git-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aidetent-git-'));
   git(dir, ['init', '--quiet']);
 
   const shas: Record<string, string> = {};
