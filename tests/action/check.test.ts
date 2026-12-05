@@ -71,7 +71,7 @@ test('a blocked change exits 1 and writes the reason to the job summary', () => 
   const run = runAction(repo.shas.base, repo.shas.candidate, repo);
 
   expect(run.status).toBe(1);
-  expect(run.summary).toMatch(/Detent: change blocked/);
+  expect(run.summary).toMatch(/AIDetent: change blocked/);
   expect(run.summary).toMatch(/CLAUDE\.md changed without an authorized exception/);
 });
 
@@ -81,7 +81,7 @@ test('an allowed change exits 0 and says so in the job summary', () => {
   const run = runAction(repo.shas.base, repo.shas.candidate, repo);
 
   expect(run.status).toBe(0);
-  expect(run.summary).toMatch(/Detent: change allowed/);
+  expect(run.summary).toMatch(/AIDetent: change allowed/);
 });
 
 test('a check that cannot run exits 2 and reports the error in the job summary', () => {
@@ -90,6 +90,6 @@ test('a check that cannot run exits 2 and reports the error in the job summary',
   const run = runAction(repo.shas.base, 'no-such-ref', repo);
 
   expect(run.status).toBe(2);
-  expect(run.summary).toMatch(/Detent: check failed to run/);
+  expect(run.summary).toMatch(/AIDetent: check failed to run/);
   expect(run.summary).toMatch(/no-such-ref/);
 });

@@ -93,11 +93,11 @@ function appendSection(
 }
 
 function headline(report: VerdictReport): string {
-  if (report.blocked) return 'Detent: blocked';
+  if (report.blocked) return 'AIDetent: blocked';
   if (report.warnings.length > 0 || report.authorized.length > 0) {
-    return 'Detent: no blocking drift';
+    return 'AIDetent: no blocking drift';
   }
-  return 'Detent: no drift detected';
+  return 'AIDetent: no drift detected';
 }
 
 export function renderHuman(report: VerdictReport): string {

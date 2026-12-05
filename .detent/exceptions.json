@@ -34,5 +34,9 @@
   { "identity": "action.yml",
     "baselineSeal": "sha256:f04e913e696e625c664a037cb2bb95381aa777b1b5004232ab68d3a71987d937",
     "candidateSeal": "sha256:e18c8407ac18ba0f37d41ea2c069526d30b58f674902c2b04d1eccdb81d3ba35",
-    "reason": "Renames the action to AIDetent, the name shown on the GitHub Marketplace." }
+    "reason": "Renames the action to AIDetent, the name shown on the GitHub Marketplace." },
+  { "identity": "action/check.sh",
+    "baselineSeal": "sha256:838b78648a893994889b415a65780d631f7c0e9c353969de5f2e39d3d664530b",
+    "candidateSeal": "sha256:b1e3b8732f6338ae34436298bd0dff8f86b70ad3b4634e758bb1f4aa3ae56a44",
+    "reason": "Job-summary headings and comment name AIDetent." }
 ] }

@@ -44,14 +44,14 @@ test('exits 0 when no protected file changed', () => {
   const result = checkRepo(repoWith({ ...BASELINE, 'README.md': 'unrelated\n' }));
 
   expect(result.code).toBe(0);
-  expect(result.stdout).toBe('Detent: no drift detected');
+  expect(result.stdout).toBe('AIDetent: no drift detected');
 });
 
 test('exits 1 and names the file when a protected spec changed without an exception', () => {
   const result = checkRepo(repoWith({ ...BASELINE, [SPEC]: SPEC_V2 }));
 
   expect(result.code).toBe(1);
-  expect(result.stdout).toContain('Detent: blocked');
+  expect(result.stdout).toContain('AIDetent: blocked');
   expect(result.stdout).toContain(`${SPEC} changed without an authorized exception`);
 });
 
@@ -164,7 +164,7 @@ test('exits 2 when a ref does not exist', () => {
   const result = checkRepo(repo, repo.shas.base, 'no-such-ref');
 
   expect(result.code).toBe(2);
-  expect(result.stderr).toContain('Unknown ref: no-such-ref');
+  expect(result.stderr).toContain('AIDetent: error: Unknown ref: no-such-ref');
 });
 
 test('exits 2 when the baseline has no protected-set manifest', () => {
