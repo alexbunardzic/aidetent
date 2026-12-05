@@ -91,7 +91,11 @@ function realPath(target: string): string {
   return path.join(realPath(parent), path.basename(target));
 }
 
+// The Claude Code tools that write a file named in their input.
+const WRITING_TOOLS = ['Write', 'Edit', 'MultiEdit', 'NotebookEdit'];
+
 interface PreToolUseInput {
+  tool_name: string;
   cwd: string;
   tool_input: { file_path?: string };
 }
@@ -100,6 +104,7 @@ interface PreToolUseInput {
 // Exit 2 blocks the call and shows stderr to the agent. The protected set is
 // read from HEAD, the same trusted side the pre-commit hook compares against.
 function preToolUse(input: PreToolUseInput, output: CliOutput): number {
+  if (!WRITING_TOOLS.includes(input.tool_name)) return EXIT_ALLOWED;
   const filePath = input.tool_input.file_path;
   if (filePath === undefined) return EXIT_ALLOWED;
   const root = execFileSync('git', ['rev-parse', '--show-toplevel'], {
