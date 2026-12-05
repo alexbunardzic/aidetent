@@ -9,8 +9,8 @@ import { renderHuman, renderJson } from '../domain/VerdictReport';
 
 // Composition root: the only module that wires concrete adapters to ports.
 
-const MANIFEST_PATH = '.detent/protected.json';
-const EXCEPTIONS_PATH = '.detent/exceptions.json';
+const MANIFEST_PATH = '.aidetent/protected.json';
+const EXCEPTIONS_PATH = '.aidetent/exceptions.json';
 
 const USAGE =
   'Usage: aidetent check --baseline <ref> --candidate <ref> [--repo <dir>] [--format human|json]';
