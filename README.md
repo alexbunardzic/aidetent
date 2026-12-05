@@ -43,22 +43,22 @@ The two seals identify the file as it was and as the pull request changes it. An
    { "protected": [
      "CLAUDE.md",
      ".claude/settings.json",
-     ".github/workflows/detent.yml",
+     ".github/workflows/aidetent.yml",
      ".github/CODEOWNERS",
      ".aidetent/protected.json"
    ] }
    ```
 
-2. Add the workflow as `.github/workflows/detent.yml`:
+2. Add the workflow as `.github/workflows/aidetent.yml`:
 
    ```yaml
-   name: Detent
+   name: AIDetent
    on:
      pull_request_target:
    permissions:
      contents: read
    jobs:
-     detent:
+     aidetent:
        runs-on: ubuntu-latest
        steps:
          - uses: actions/checkout@v7
@@ -71,9 +71,9 @@ The two seals identify the file as it was and as the pull request changes it. An
    /.aidetent/exceptions.json @your-org/approvers
    ```
 
-4. In the default branch's protection rules, mark the `detent` job as a required status check and require review from code owners.
+4. In the default branch's protection rules, mark the `aidetent` job as a required status check and require review from code owners.
 
-5. If the repository is public, allow `pull_request_target` in an Actions policy: **Settings → Actions → Policies**, create a policy with enforcement **Active** for this repository, and under **Restrict events** allow `pull_request_target` along with every other event your workflows use. GitHub blocks `pull_request_target` in public repositories that have no such policy. Without it the workflow fails before it starts, the `detent` check never reports, and every pull request waits on it. Private repositories are not affected.
+5. If the repository is public, allow `pull_request_target` in an Actions policy: **Settings → Actions → Policies**, create a policy with enforcement **Active** for this repository, and under **Restrict events** allow `pull_request_target` along with every other event your workflows use. GitHub blocks `pull_request_target` in public repositories that have no such policy. Without it the workflow fails before it starts, the `aidetent` check never reports, and every pull request waits on it. Private repositories are not affected.
 
 To approve a blocked change, add an exception to `.aidetent/exceptions.json` in the same pull request, naming the seals from the report:
 
@@ -270,7 +270,7 @@ The seal works on any text file, not only Markdown. Protect the files that contr
   "CLAUDE.md",
   ".claude/settings.json",
   ".github/CODEOWNERS",
-  ".github/workflows/detent.yml",
+  ".github/workflows/aidetent.yml",
   ".aidetent/protected.json"
 ] }
 ```
@@ -285,16 +285,16 @@ A blocked change prints the two seals an exception for it has to name. A `candid
 
 ### Running it on pull requests
 
-Add this workflow to the repository you want to guard, as `.github/workflows/detent.yml`:
+Add this workflow to the repository you want to guard, as `.github/workflows/aidetent.yml`:
 
 ```yaml
-name: Detent
+name: AIDetent
 on:
   pull_request_target:
 permissions:
   contents: read
 jobs:
-  detent:
+  aidetent:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -305,7 +305,7 @@ The action fetches the pull request's base and head commits, builds AIDetent, an
 
 Use `pull_request_target`, not `pull_request`. On `pull_request`, GitHub runs the workflow file from the pull request itself, so a pull request can edit the workflow and turn its own check off. On `pull_request_target`, the workflow and the pinned AIDetent version come from the base branch. This is safe here because AIDetent only reads git objects from the pull request and never runs its code.
 
-To make the check enforce anything, mark the `detent` job as a required status check in the base branch's protection rules, and require code-owner review so that `.github/CODEOWNERS` governs `.aidetent/exceptions.json`. The workflow first runs on pull requests opened after it reaches the base branch.
+To make the check enforce anything, mark the `aidetent` job as a required status check in the base branch's protection rules, and require code-owner review so that `.github/CODEOWNERS` governs `.aidetent/exceptions.json`. The workflow first runs on pull requests opened after it reaches the base branch.
 
 ### Running it before each commit
 
