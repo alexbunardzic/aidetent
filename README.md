@@ -6,7 +6,7 @@ AIDetent compares a sealed baseline of your specification artifacts against a pr
 
 [Watch the overview video (1:42)](https://aidetent.com/detent-promo.mp4)
 
-> **Status: release 0.1.0.** `aidetent check` runs against a real git repository and blocks unauthorized changes to protected prose files. `classify` currently compares seals; strength grading is not built yet. A GitHub Action runs the check on pull requests and a pre-commit hook runs it on staged changes; the `PreToolUse` trigger is planned for 0.1.1. See [Status](#status) before opening issues.
+> **Status: release 0.1.1.** `aidetent check` runs against a real git repository and blocks unauthorized changes to protected prose files. `classify` currently compares seals; strength grading is not built yet. A GitHub Action runs the check on pull requests and a pre-commit hook runs it on staged changes; the `PreToolUse` trigger is planned for 0.1.2. See [Status](#status) before opening issues.
 
 ---
 
@@ -175,7 +175,7 @@ The order puts the prose and structured tiers ahead of tests. Free tools already
 | 9 | `ProtectedSetPort` + `ExceptionStorePort` adapters, fail-closed. An exception authorizes one exact change: identity + baseline seal + candidate seal. The manifest is protected by AIDetent; the exceptions file is protected by CODEOWNERS review | **Done** — `.aidetent/protected.json` is read at the baseline, `.aidetent/exceptions.json` at the candidate |
 | 10 | Rename handling in `classify` — same seal at a new path is `Moved`, not `Removed` + `Added` | **Done** — the match must be one-to-one; the new path is read when the candidate manifest lists it |
 | 11 | Trigger adapters — CLI, GitHub Action, pre-commit | **Done** — `aidetent check` CLI (exit 0 allowed, 1 blocked, 2 error); GitHub Action, on `pull_request_target`, writing the verdict to the job summary; pre-commit hook |
-| **A.1** | **Agent hook — release 0.1.1** | |
+| **A.1** | **Agent hook — release 0.1.2** | |
 | 11a | `PreToolUse` trigger adapter for Claude Code | Planned |
 | **B** | **Config and thresholds — release 0.2** | |
 | 12 | Strength descriptors for structured guarantees — numeric thresholds with a direction, and rule sets. `Strengthened` / `Weakened` where decidable, `Incomparable` otherwise | Planned |
