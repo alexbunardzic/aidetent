@@ -23,7 +23,7 @@ AIDetent compares a sealed baseline of your specification artifacts against a pr
 The pull request fails, and AIDetent reports why:
 
 ```
-Detent: blocked
+AIDetent: blocked
 
 Blocking:
   - CLAUDE.md changed without an authorized exception
