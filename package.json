@@ -1,10 +1,10 @@
 {
-  "name": "detent",
+  "name": "aidetent",
   "version": "0.1.0",
   "private": true,
   "description": "Differential oracle that defends a trust boundary across time over the specification surface.",
   "bin": {
-    "detent": "dist/src/cli/main.js"
+    "aidetent": "dist/src/cli/main.js"
   },
   "scripts": {
     "build": "tsc -p .",
