@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+import { execFileSync } from 'child_process';
+import * as fs from 'fs';
+import * as path from 'path';
 import { parseArgs } from 'util';
 import { gitArtifactSource } from '../adapters/git/GitArtifactSource';
 import { proseExtractor } from '../adapters/prose/ProseExtractor';
@@ -76,7 +79,54 @@ function portsFor(args: CheckArgs): CheckPorts {
   };
 }
 
-export function run(argv: readonly string[], output: CliOutput, now: Date = new Date()): number {
+const EXIT_HOOK_BLOCKED = 2;
+
+// git reports the repository root with symlinks resolved, so the target path
+// is resolved the same way. The file may not exist yet, so the nearest
+// existing directory above it is resolved and the rest appended.
+function realPath(target: string): string {
+  if (fs.existsSync(target)) return fs.realpathSync(target);
+  const parent = path.dirname(target);
+  if (parent === target) return target;
+  return path.join(realPath(parent), path.basename(target));
+}
+
+interface PreToolUseInput {
+  cwd: string;
+  tool_input: { file_path?: string };
+}
+
+// Claude Code runs this before a tool call, with the call as JSON on stdin.
+// Exit 2 blocks the call and shows stderr to the agent. The protected set is
+// read from HEAD, the same trusted side the pre-commit hook compares against.
+function preToolUse(input: PreToolUseInput, output: CliOutput): number {
+  const filePath = input.tool_input.file_path;
+  if (filePath === undefined) return EXIT_ALLOWED;
+  const root = execFileSync('git', ['rev-parse', '--show-toplevel'], {
+    cwd: input.cwd,
+    encoding: 'utf8',
+  }).trim();
+  const relative = path.relative(root, realPath(path.resolve(input.cwd, filePath)));
+  const protectedPaths = refProtectedSet(gitArtifactSource(root), 'HEAD', MANIFEST_PATH)
+    .loadProtectedPaths();
+  if (!protectedPaths.includes(relative)) return EXIT_ALLOWED;
+  output.stderr(
+    `AIDetent: ${relative} is protected by AIDetent. ` +
+      'A person changes it and records an owner-approved exception; the agent does not.',
+  );
+  return EXIT_HOOK_BLOCKED;
+}
+
+export function run(
+  argv: readonly string[],
+  output: CliOutput,
+  now: Date = new Date(),
+  readStdin: () => string = () => fs.readFileSync(0, 'utf8'),
+): number {
+  if (argv[0] === 'hook' && argv[1] === 'pre-tool-use') {
+    return preToolUse(JSON.parse(readStdin()) as PreToolUseInput, output);
+  }
+
   const args = parseCheckArgs(argv);
   if (args === undefined) {
     output.stderr(USAGE);
