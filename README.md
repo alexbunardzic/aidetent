@@ -62,7 +62,7 @@ The two seals identify the file as it was and as the pull request changes it. An
        runs-on: ubuntu-latest
        steps:
          - uses: actions/checkout@v7
-         - uses: alexbunardzic/detent@v0.1.0
+         - uses: alexbunardzic/aidetent@v0.1.0
    ```
 
 3. Give the exceptions file an owner in `.github/CODEOWNERS`. Name at least two people, since the author of a pull request cannot approve it:
@@ -298,7 +298,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: alexbunardzic/detent@v0.1.0
+      - uses: alexbunardzic/aidetent@v0.1.0
 ```
 
 The action fetches the pull request's base and head commits, builds Detent, and runs `detent check` on them. The job fails when the check exits `1` or `2`. Inputs `baseline`, `candidate` and `format` override the defaults.
