@@ -1,6 +1,6 @@
 {
   "name": "aidetent",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Differential oracle that defends a trust boundary across time over the specification surface.",
   "bin": {
