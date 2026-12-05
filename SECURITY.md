@@ -18,6 +18,6 @@ AIDetent is a gate, so the most serious problems are ways to get a change past i
 - a change that removes a file from protection, or edits the manifest, in the same pull request without an exception;
 - an exception that authorizes a different change from the one it names;
 - a way for the GitHub Action to run code from the pull request it is checking;
-- a malformed `.detent/protected.json` or `.detent/exceptions.json` that lets a change through instead of failing closed.
+- a malformed `.aidetent/protected.json` or `.aidetent/exceptions.json` that lets a change through instead of failing closed.
 
 Known limits are not vulnerabilities: the pre-commit hook can be skipped with `git commit --no-verify`, and the check enforces nothing unless it is a required status check with code-owner review, as the [README](README.md#running-it-on-pull-requests) describes.

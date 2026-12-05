@@ -37,7 +37,7 @@ The two seals identify the file as it was and as the pull request changes it. An
 
 ## Quickstart
 
-1. List the files to protect in `.detent/protected.json` and commit it to your default branch. Include the files that control the agent and the check itself, so an agent cannot loosen its own permissions or turn the check off:
+1. List the files to protect in `.aidetent/protected.json` and commit it to your default branch. Include the files that control the agent and the check itself, so an agent cannot loosen its own permissions or turn the check off:
 
    ```json
    { "protected": [
@@ -45,7 +45,7 @@ The two seals identify the file as it was and as the pull request changes it. An
      ".claude/settings.json",
      ".github/workflows/detent.yml",
      ".github/CODEOWNERS",
-     ".detent/protected.json"
+     ".aidetent/protected.json"
    ] }
    ```
 
@@ -68,14 +68,14 @@ The two seals identify the file as it was and as the pull request changes it. An
 3. Give the exceptions file an owner in `.github/CODEOWNERS`. Name at least two people, since the author of a pull request cannot approve it:
 
    ```
-   /.detent/exceptions.json @your-org/approvers
+   /.aidetent/exceptions.json @your-org/approvers
    ```
 
 4. In the default branch's protection rules, mark the `detent` job as a required status check and require review from code owners.
 
 5. If the repository is public, allow `pull_request_target` in an Actions policy: **Settings → Actions → Policies**, create a policy with enforcement **Active** for this repository, and under **Restrict events** allow `pull_request_target` along with every other event your workflows use. GitHub blocks `pull_request_target` in public repositories that have no such policy. Without it the workflow fails before it starts, the `detent` check never reports, and every pull request waits on it. Private repositories are not affected.
 
-To approve a blocked change, add an exception to `.detent/exceptions.json` in the same pull request, naming the seals from the report:
+To approve a blocked change, add an exception to `.aidetent/exceptions.json` in the same pull request, naming the seals from the report:
 
 ```json
 { "exceptions": [
@@ -172,7 +172,7 @@ The order puts the prose and structured tiers ahead of tests. Free tools already
 | **A** | **Protect specification files — release 0.1** | |
 | 7 | Git adapter for `ArtifactSourcePort`, with a contract suite run against the fake and the real adapter | **Done** — reads committed objects only; an unknown ref is an error |
 | 8 | Prose extractor — identity is the path, seal is a hash of normalized content | **Done** — SHA-256; normalizes line endings and a leading BOM only |
-| 9 | `ProtectedSetPort` + `ExceptionStorePort` adapters, fail-closed. An exception authorizes one exact change: identity + baseline seal + candidate seal. The manifest is protected by AIDetent; the exceptions file is protected by CODEOWNERS review | **Done** — `.detent/protected.json` is read at the baseline, `.detent/exceptions.json` at the candidate |
+| 9 | `ProtectedSetPort` + `ExceptionStorePort` adapters, fail-closed. An exception authorizes one exact change: identity + baseline seal + candidate seal. The manifest is protected by AIDetent; the exceptions file is protected by CODEOWNERS review | **Done** — `.aidetent/protected.json` is read at the baseline, `.aidetent/exceptions.json` at the candidate |
 | 10 | Rename handling in `classify` — same seal at a new path is `Moved`, not `Removed` + `Added` | **Done** — the match must be one-to-one; the new path is read when the candidate manifest lists it |
 | 11 | Trigger adapters — CLI, GitHub Action, pre-commit | **Done** — `aidetent check` CLI (exit 0 allowed, 1 blocked, 2 error); GitHub Action, on `pull_request_target`, writing the verdict to the job summary; pre-commit hook |
 | **A.1** | **Agent hook — release 0.1.1** | |
@@ -248,10 +248,10 @@ Run a check from inside the repository you want to guard:
 node <path-to-aidetent>/dist/src/cli/main.js check --baseline <ref> --candidate <ref> [--repo <dir>] [--format human|json]
 ```
 
-The repository declares what is protected in `.detent/protected.json`, and AIDetent reads that file at the baseline ref, so a candidate cannot unprotect a file in the same change. Exceptions live in `.detent/exceptions.json`, read at the candidate ref, and are protected by CODEOWNERS review rather than by the seal.
+The repository declares what is protected in `.aidetent/protected.json`, and AIDetent reads that file at the baseline ref, so a candidate cannot unprotect a file in the same change. Exceptions live in `.aidetent/exceptions.json`, read at the candidate ref, and are protected by CODEOWNERS review rather than by the seal.
 
 ```json
-{ "protected": ["CLAUDE.md", "docs/spec.md", ".detent/protected.json"] }
+{ "protected": ["CLAUDE.md", "docs/spec.md", ".aidetent/protected.json"] }
 ```
 
 ```json
@@ -271,13 +271,13 @@ The seal works on any text file, not only Markdown. Protect the files that contr
   ".claude/settings.json",
   ".github/CODEOWNERS",
   ".github/workflows/detent.yml",
-  ".detent/protected.json"
+  ".aidetent/protected.json"
 ] }
 ```
 
 Until the structured tier arrives, any change to `.claude/settings.json` is blocked, including one that tightens a rule.
 
-To move a protected file, move it and change its path in `.detent/protected.json` in the same change. AIDetent reads the new path from the candidate's manifest and reports the file as `Moved`, which does not block. The manifest edit itself does block, so the move needs one exception, for the manifest. If the file's content changes during the move, or the same content appears at more than one path, AIDetent reports `Removed` and `Added` instead.
+To move a protected file, move it and change its path in `.aidetent/protected.json` in the same change. AIDetent reads the new path from the candidate's manifest and reports the file as `Moved`, which does not block. The manifest edit itself does block, so the move needs one exception, for the manifest. If the file's content changes during the move, or the same content appears at more than one path, AIDetent reports `Removed` and `Added` instead.
 
 A blocked change prints the two seals an exception for it has to name. A `candidateSeal` of `null` authorizes a removal. The exit code is `0` when the change is allowed, `1` when it is blocked, and `2` on an error such as an unknown ref or a missing or malformed manifest.
 
@@ -305,13 +305,13 @@ The action fetches the pull request's base and head commits, builds AIDetent, an
 
 Use `pull_request_target`, not `pull_request`. On `pull_request`, GitHub runs the workflow file from the pull request itself, so a pull request can edit the workflow and turn its own check off. On `pull_request_target`, the workflow and the pinned AIDetent version come from the base branch. This is safe here because AIDetent only reads git objects from the pull request and never runs its code.
 
-To make the check enforce anything, mark the `detent` job as a required status check in the base branch's protection rules, and require code-owner review so that `.github/CODEOWNERS` governs `.detent/exceptions.json`. The workflow first runs on pull requests opened after it reaches the base branch.
+To make the check enforce anything, mark the `detent` job as a required status check in the base branch's protection rules, and require code-owner review so that `.github/CODEOWNERS` governs `.aidetent/exceptions.json`. The workflow first runs on pull requests opened after it reaches the base branch.
 
 ### Running it before each commit
 
-`hooks/pre-commit` checks what is staged against `HEAD` and blocks the commit when the check exits `1` or `2`. It turns the index into a temporary commit object with `git write-tree` and `git commit-tree`, which do not move `HEAD`, a branch or the index, so unstaged edits do not affect the result. An exception staged in `.detent/exceptions.json` counts, because exceptions are read from the candidate.
+`hooks/pre-commit` checks what is staged against `HEAD` and blocks the commit when the check exits `1` or `2`. It turns the index into a temporary commit object with `git write-tree` and `git commit-tree`, which do not move `HEAD`, a branch or the index, so unstaged edits do not affect the result. An exception staged in `.aidetent/exceptions.json` counts, because exceptions are read from the candidate.
 
-The hook calls `aidetent` from `PATH`. Commit `.detent/protected.json` before installing the hook: if `HEAD` has no manifest, the check exits `2` and every commit is blocked. Then install it with one of:
+The hook calls `aidetent` from `PATH`. Commit `.aidetent/protected.json` before installing the hook: if `HEAD` has no manifest, the check exits `2` and every commit is blocked. Then install it with one of:
 
 ```bash
 git config core.hooksPath <path-to-aidetent>/hooks
