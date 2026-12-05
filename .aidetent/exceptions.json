@@ -2,5 +2,9 @@
   { "identity": ".github/CODEOWNERS",
     "baselineSeal": "sha256:6302f499b17360a92771823867e57e73defa3ea132ec6b020ec3178fa86b992a",
     "candidateSeal": "sha256:01592c9db7a1fe8327cc9a348d56217436b25b7c2ada44385d024c89a28ac42e",
-    "reason": "Code-owner review moves to .aidetent/exceptions.json, the file the code now reads." }
+    "reason": "Code-owner review moves to .aidetent/exceptions.json, the file the code now reads." },
+  { "identity": ".aidetent/protected.json",
+    "baselineSeal": "sha256:936c2384e77f073688c80f3e256e5111e957713e2b4729a27507fea78b721d3a",
+    "candidateSeal": "sha256:bde9e1b5661add10f09b8ba8899ceaeb5ac403ad20813c2d9153c6c26ab399ec",
+    "reason": "Moves the workflow to .github/workflows/aidetent.yml." }
 ] }
