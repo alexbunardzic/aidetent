@@ -43,3 +43,15 @@ test('blocks a Write to a protected file and names the file', () => {
   expect(result.code).toBe(2);
   expect(result.stderr).toContain(`${SPEC} is protected by AIDetent`);
 });
+
+test('allows a Write to a file that is not protected', () => {
+  const repo = guardedRepo();
+
+  const result = hook({
+    tool_name: 'Write',
+    cwd: repo.dir,
+    tool_input: { file_path: path.join(repo.dir, 'README.md'), content: 'notes\n' },
+  });
+
+  expect(result.code).toBe(0);
+});
