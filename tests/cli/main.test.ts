@@ -3,8 +3,8 @@ import { run } from '../../src/cli/main';
 import { FixtureRepo, fixtureRepo } from '../fixtures/gitRepo';
 
 const SPEC = 'md2html-SPEC.md';
-const MANIFEST = '.detent/protected.json';
-const STORE = '.detent/exceptions.json';
+const MANIFEST = '.aidetent/protected.json';
+const STORE = '.aidetent/exceptions.json';
 
 const SPEC_V1 = '| E-17 | Heading text that is a single character |\n| E-18 | Heading text with only digits |\n';
 const SPEC_V2 = '| E-18 | Heading text with only digits |\n';

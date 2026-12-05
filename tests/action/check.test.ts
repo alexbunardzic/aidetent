@@ -8,7 +8,7 @@ const ROOT = path.resolve(__dirname, '../..');
 const SCRIPT = path.join(ROOT, 'action', 'check.sh');
 
 const SPEC = 'CLAUDE.md';
-const MANIFEST = '.detent/protected.json';
+const MANIFEST = '.aidetent/protected.json';
 const BASELINE = {
   [SPEC]: 'rules\n',
   [MANIFEST]: JSON.stringify({ protected: [SPEC, MANIFEST] }),
