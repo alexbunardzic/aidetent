@@ -97,7 +97,7 @@ const WRITING_TOOLS = ['Write', 'Edit', 'MultiEdit', 'NotebookEdit'];
 interface PreToolUseInput {
   tool_name: string;
   cwd: string;
-  tool_input: { file_path?: string };
+  tool_input: { file_path?: string; notebook_path?: string };
 }
 
 // Claude Code runs this before a tool call, with the call as JSON on stdin.
@@ -105,7 +105,7 @@ interface PreToolUseInput {
 // read from HEAD, the same trusted side the pre-commit hook compares against.
 function preToolUse(input: PreToolUseInput, output: CliOutput): number {
   if (!WRITING_TOOLS.includes(input.tool_name)) return EXIT_ALLOWED;
-  const filePath = input.tool_input.file_path;
+  const filePath = input.tool_input.file_path ?? input.tool_input.notebook_path;
   if (filePath === undefined) return EXIT_ALLOWED;
   const root = execFileSync('git', ['rev-parse', '--show-toplevel'], {
     cwd: input.cwd,
