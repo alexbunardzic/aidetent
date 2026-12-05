@@ -65,7 +65,7 @@ The two seals identify the file as it was and as the pull request changes it. An
          - uses: alexbunardzic/detent@v0.1.0
    ```
 
-3. Give the exceptions file an owner in `.github/CODEOWNERS`:
+3. Give the exceptions file an owner in `.github/CODEOWNERS`. Name at least two people, since the author of a pull request cannot approve it:
 
    ```
    /.detent/exceptions.json @your-org/approvers
