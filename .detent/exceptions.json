@@ -38,5 +38,9 @@
   { "identity": "action/check.sh",
     "baselineSeal": "sha256:838b78648a893994889b415a65780d631f7c0e9c353969de5f2e39d3d664530b",
     "candidateSeal": "sha256:b1e3b8732f6338ae34436298bd0dff8f86b70ad3b4634e758bb1f4aa3ae56a44",
-    "reason": "Job-summary headings and comment name AIDetent." }
+    "reason": "Job-summary headings and comment name AIDetent." },
+  { "identity": ".detent/protected.json",
+    "baselineSeal": "sha256:44f9d193560ced02d518d62f03fb22cc412e65b5dd7f2fde35165543a0b80418",
+    "candidateSeal": "sha256:9dd118baefc84f32b0ce6dabb63a9528b07b780c8ed39f1b1cdb3074104401dc",
+    "reason": "Protects .aidetent/protected.json until the code switches to the new folder." }
 ] }

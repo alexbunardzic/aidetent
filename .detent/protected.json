@@ -6,5 +6,6 @@
   "action/check.sh",
   ".github/workflows/detent.yml",
   ".github/CODEOWNERS",
-  ".detent/protected.json"
+  ".detent/protected.json",
+  ".aidetent/protected.json"
 ] }
