@@ -14,8 +14,8 @@ const BASELINE = {
   [MANIFEST]: JSON.stringify({ protected: [SPEC, MANIFEST] }),
 };
 
-// The hook calls `detent` from PATH. The suite builds Detent into a temp
-// directory and puts a `detent` shim for that build first on PATH.
+// The hook calls `aidetent` from PATH. The suite builds AIDetent into a temp
+// directory and puts an `aidetent` shim for that build first on PATH.
 let buildDir: string;
 let binDir: string;
 const repos: FixtureRepo[] = [];
@@ -24,7 +24,7 @@ beforeAll(() => {
   buildDir = fs.mkdtempSync(path.join(os.tmpdir(), 'detent-build-'));
   execFileSync('npx', ['tsc', '-p', ROOT, '--outDir', buildDir], { cwd: ROOT });
   binDir = fs.mkdtempSync(path.join(os.tmpdir(), 'detent-bin-'));
-  const shim = path.join(binDir, 'detent');
+  const shim = path.join(binDir, 'aidetent');
   fs.writeFileSync(shim, `#!/bin/sh\nexec node "${buildDir}/src/cli/main.js" "$@"\n`);
   fs.chmodSync(shim, 0o755);
 }, 120000);

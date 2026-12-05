@@ -13,7 +13,7 @@ const MANIFEST_PATH = '.detent/protected.json';
 const EXCEPTIONS_PATH = '.detent/exceptions.json';
 
 const USAGE =
-  'Usage: detent check --baseline <ref> --candidate <ref> [--repo <dir>] [--format human|json]';
+  'Usage: aidetent check --baseline <ref> --candidate <ref> [--repo <dir>] [--format human|json]';
 
 export const EXIT_ALLOWED = 0;
 export const EXIT_BLOCKED = 1;
