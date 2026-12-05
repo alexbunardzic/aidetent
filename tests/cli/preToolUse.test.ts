@@ -96,3 +96,17 @@ test('blocks NotebookEdit on a protected notebook, which it names in notebook_pa
   expect(result.code).toBe(2);
   expect(result.stderr).toContain(`${notebook} is protected by AIDetent`);
 });
+
+test('fails closed: blocks the write when the manifest cannot be read', () => {
+  const repo = guardedRepo({ [SPEC]: 'rules\n' });
+
+  const result = hook({
+    tool_name: 'Write',
+    cwd: repo.dir,
+    tool_input: { file_path: path.join(repo.dir, 'README.md'), content: 'notes\n' },
+  });
+
+  expect(result.code).toBe(2);
+  expect(result.stderr).toContain('AIDetent: error:');
+  expect(result.stderr).toContain(MANIFEST);
+});
