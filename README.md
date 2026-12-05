@@ -6,7 +6,7 @@ AIDetent compares a sealed baseline of your specification artifacts against a pr
 
 [Watch the overview video (1:42)](https://aidetent.com/detent-promo.mp4)
 
-> **Status: release 0.1.0.** `detent check` runs against a real git repository and blocks unauthorized changes to protected prose files. `classify` currently compares seals; strength grading is not built yet. A GitHub Action runs the check on pull requests and a pre-commit hook runs it on staged changes; the `PreToolUse` trigger is planned for 0.1.1. See [Status](#status) before opening issues.
+> **Status: release 0.1.0.** `aidetent check` runs against a real git repository and blocks unauthorized changes to protected prose files. `classify` currently compares seals; strength grading is not built yet. A GitHub Action runs the check on pull requests and a pre-commit hook runs it on staged changes; the `PreToolUse` trigger is planned for 0.1.1. See [Status](#status) before opening issues.
 
 ---
 
@@ -174,7 +174,7 @@ The order puts the prose and structured tiers ahead of tests. Free tools already
 | 8 | Prose extractor — identity is the path, seal is a hash of normalized content | **Done** — SHA-256; normalizes line endings and a leading BOM only |
 | 9 | `ProtectedSetPort` + `ExceptionStorePort` adapters, fail-closed. An exception authorizes one exact change: identity + baseline seal + candidate seal. The manifest is protected by AIDetent; the exceptions file is protected by CODEOWNERS review | **Done** — `.detent/protected.json` is read at the baseline, `.detent/exceptions.json` at the candidate |
 | 10 | Rename handling in `classify` — same seal at a new path is `Moved`, not `Removed` + `Added` | **Done** — the match must be one-to-one; the new path is read when the candidate manifest lists it |
-| 11 | Trigger adapters — CLI, GitHub Action, pre-commit | **Done** — `detent check` CLI (exit 0 allowed, 1 blocked, 2 error); GitHub Action, on `pull_request_target`, writing the verdict to the job summary; pre-commit hook |
+| 11 | Trigger adapters — CLI, GitHub Action, pre-commit | **Done** — `aidetent check` CLI (exit 0 allowed, 1 blocked, 2 error); GitHub Action, on `pull_request_target`, writing the verdict to the job summary; pre-commit hook |
 | **A.1** | **Agent hook — release 0.1.1** | |
 | 11a | `PreToolUse` trigger adapter for Claude Code | Planned |
 | **B** | **Config and thresholds — release 0.2** | |
@@ -245,7 +245,7 @@ npm run build
 Run a check from inside the repository you want to guard:
 
 ```bash
-node <path-to-detent>/dist/src/cli/main.js check --baseline <ref> --candidate <ref> [--repo <dir>] [--format human|json]
+node <path-to-aidetent>/dist/src/cli/main.js check --baseline <ref> --candidate <ref> [--repo <dir>] [--format human|json]
 ```
 
 The repository declares what is protected in `.detent/protected.json`, and AIDetent reads that file at the baseline ref, so a candidate cannot unprotect a file in the same change. Exceptions live in `.detent/exceptions.json`, read at the candidate ref, and are protected by CODEOWNERS review rather than by the seal.
@@ -301,7 +301,7 @@ jobs:
       - uses: alexbunardzic/aidetent@v0.1.0
 ```
 
-The action fetches the pull request's base and head commits, builds AIDetent, and runs `detent check` on them. The job fails when the check exits `1` or `2`. Inputs `baseline`, `candidate` and `format` override the defaults.
+The action fetches the pull request's base and head commits, builds AIDetent, and runs `aidetent check` on them. The job fails when the check exits `1` or `2`. Inputs `baseline`, `candidate` and `format` override the defaults.
 
 Use `pull_request_target`, not `pull_request`. On `pull_request`, GitHub runs the workflow file from the pull request itself, so a pull request can edit the workflow and turn its own check off. On `pull_request_target`, the workflow and the pinned AIDetent version come from the base branch. This is safe here because AIDetent only reads git objects from the pull request and never runs its code.
 
@@ -311,11 +311,11 @@ To make the check enforce anything, mark the `detent` job as a required status c
 
 `hooks/pre-commit` checks what is staged against `HEAD` and blocks the commit when the check exits `1` or `2`. It turns the index into a temporary commit object with `git write-tree` and `git commit-tree`, which do not move `HEAD`, a branch or the index, so unstaged edits do not affect the result. An exception staged in `.detent/exceptions.json` counts, because exceptions are read from the candidate.
 
-The hook calls `detent` from `PATH`. Commit `.detent/protected.json` before installing the hook: if `HEAD` has no manifest, the check exits `2` and every commit is blocked. Then install it with one of:
+The hook calls `aidetent` from `PATH`. Commit `.detent/protected.json` before installing the hook: if `HEAD` has no manifest, the check exits `2` and every commit is blocked. Then install it with one of:
 
 ```bash
-git config core.hooksPath <path-to-detent>/hooks
-cp <path-to-detent>/hooks/pre-commit .git/hooks/pre-commit
+git config core.hooksPath <path-to-aidetent>/hooks
+cp <path-to-aidetent>/hooks/pre-commit .git/hooks/pre-commit
 ```
 
 `git commit --no-verify` skips the hook, which is why the CI check is the point of enforcement.
