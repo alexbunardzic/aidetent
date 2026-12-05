@@ -6,5 +6,9 @@
   { "identity": ".aidetent/protected.json",
     "baselineSeal": "sha256:936c2384e77f073688c80f3e256e5111e957713e2b4729a27507fea78b721d3a",
     "candidateSeal": "sha256:bde9e1b5661add10f09b8ba8899ceaeb5ac403ad20813c2d9153c6c26ab399ec",
-    "reason": "Moves the workflow to .github/workflows/aidetent.yml." }
+    "reason": "Moves the workflow to .github/workflows/aidetent.yml." },
+  { "identity": ".github/workflows/detent.yml",
+    "baselineSeal": "sha256:b60a8b0fcc4de03e2c073e48cabbeea230e9cae1607cab7e82eda11dfe2f6f1c",
+    "candidateSeal": null,
+    "reason": "Renames the workflow to AIDetent and its job to aidetent; with the content changed, the move to aidetent.yml is reported as a removal of detent.yml." }
 ] }
