@@ -1,4 +1,4 @@
-name: Detent
+name: AIDetent
 description: Block a pull request that changes protected specification files without an authorized exception.
 branding:
   icon: lock

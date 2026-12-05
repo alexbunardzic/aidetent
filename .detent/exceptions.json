@@ -30,5 +30,9 @@
   { "identity": "detent-architectural-brief.md",
     "baselineSeal": "sha256:234b48c67dbee58206cd9ee6fe9fc4267349ef9c47adb442cf60169e7f4f8866",
     "candidateSeal": "sha256:02034f1354535146d3aee3d797479119a7116e79377dd8b191a73d905449dd9a",
-    "reason": "Renames the product to AIDetent in the brief's prose." }
+    "reason": "Renames the product to AIDetent in the brief's prose." },
+  { "identity": "action.yml",
+    "baselineSeal": "sha256:f04e913e696e625c664a037cb2bb95381aa777b1b5004232ab68d3a71987d937",
+    "candidateSeal": "sha256:e18c8407ac18ba0f37d41ea2c069526d30b58f674902c2b04d1eccdb81d3ba35",
+    "reason": "Renames the action to AIDetent, the name shown on the GitHub Marketplace." }
 ] }
