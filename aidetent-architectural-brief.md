@@ -140,7 +140,7 @@ Steps 1–10 are complete, and step 11 is complete for the CLI, the GitHub Actio
 8. **Prose/markdown extractor** — identity is the path; seal is a hash of normalized content. *Done.*
 9. **ProtectedSetPort + ExceptionStorePort adapters (file)** — fail-closed tests first. Exceptions bind to one exact change (§8). *Done*, with ref-backed variants that read the manifest at the baseline and the exceptions file at the candidate.
 10. **Rename handling in classify** — same seal at a new path is `Moved`, not `Removed` + `Added` (§13 risk 2). A domain change, so driven by failing tests first. *Done.* The match must be one-to-one. The candidate is also read at the paths its own manifest lists, so a move is recognized when the manifest is updated in the same change; that manifest edit needs an exception.
-11. **Trigger adapters** — CLI, then GitHub Action, then pre-commit, then PreToolUse; smoke tests. *CLI, GitHub Action and pre-commit done*; the Action runs on `pull_request_target` so that a pull request cannot edit its own check, and the pre-commit hook checks the staged index as a temporary commit object. PreToolUse is planned.
+11. **Trigger adapters** — CLI, then GitHub Action, then pre-commit, then PreToolUse; smoke tests. *All four done*; the Action runs on `pull_request_target` so that a pull request cannot edit its own check, the pre-commit hook checks the staged index as a temporary commit object, and the PreToolUse hook blocks an agent's write to a file protected at `HEAD`, without reading exceptions, since the edited content does not exist yet when it runs.
 
 **Phase B — config and thresholds (release 0.2)**
 
