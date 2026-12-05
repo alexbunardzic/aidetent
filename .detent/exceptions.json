@@ -26,5 +26,9 @@
   { "identity": ".github/CODEOWNERS",
     "baselineSeal": "sha256:27be4f21d37b3d3984eaaddd3751ff25fb83e4dcc089311245b4cd2c68eb1cec",
     "candidateSeal": "sha256:6302f499b17360a92771823867e57e73defa3ea132ec6b020ec3178fa86b992a",
-    "reason": "Adds Ludzilla as a second code owner of the exceptions file, so exceptions can be approved by someone other than their author." }
+    "reason": "Adds Ludzilla as a second code owner of the exceptions file, so exceptions can be approved by someone other than their author." },
+  { "identity": "detent-architectural-brief.md",
+    "baselineSeal": "sha256:234b48c67dbee58206cd9ee6fe9fc4267349ef9c47adb442cf60169e7f4f8866",
+    "candidateSeal": "sha256:02034f1354535146d3aee3d797479119a7116e79377dd8b191a73d905449dd9a",
+    "reason": "Renames the product to AIDetent in the brief's prose." }
 ] }
