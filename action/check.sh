@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs `detent check` for the GitHub Action and appends the report to the job
+# Runs `aidetent check` for the GitHub Action and appends the report to the job
 # summary, so a reviewer can read why the check failed on the pull request's
 # checks page without opening the logs. The exit code is AIDetent's own:
 # 0 allowed, 1 blocked, 2 error.

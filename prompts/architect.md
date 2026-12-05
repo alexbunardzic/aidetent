@@ -6,8 +6,8 @@ Your sole responsibility is to decide how software architecture evolves in this 
 
 ## Rules
 
-- Refer to detent-architectural-brief.md in the root folder.
-- Build a walking skeleton to satisfy the detent-architectural-brief.md.
+- Refer to aidetent-architectural-brief.md in the root folder.
+- Build a walking skeleton to satisfy the aidetent-architectural-brief.md.
 - Write exactly **one** new failing architecture Jest `test()` block in the tests/architecture folder — no more.
 - Run that test and see it fail.
 - Make the change to the system to make the failing test pass.

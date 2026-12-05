@@ -8,7 +8,7 @@ export function tempFiles(): {
   write(name: string, content: string): string;
   cleanup(): void;
 } {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'detent-files-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aidetent-files-'));
   let counter = 0;
   const pathFor = (name: string) => path.join(dir, `${counter++}-${name}`);
 

@@ -2,7 +2,7 @@
 import { parseArgs } from 'util';
 import { gitArtifactSource } from '../adapters/git/GitArtifactSource';
 import { proseExtractor } from '../adapters/prose/ProseExtractor';
-import { refExceptionStore, refProtectedSet } from '../adapters/ref/RefDetentFiles';
+import { refExceptionStore, refProtectedSet } from '../adapters/ref/RefAidetentFiles';
 import { CheckPorts } from '../application/ports';
 import { check } from '../application/CheckUseCase';
 import { renderHuman, renderJson } from '../domain/VerdictReport';

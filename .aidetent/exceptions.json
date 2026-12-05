@@ -10,5 +10,21 @@
   { "identity": ".github/workflows/detent.yml",
     "baselineSeal": "sha256:b60a8b0fcc4de03e2c073e48cabbeea230e9cae1607cab7e82eda11dfe2f6f1c",
     "candidateSeal": null,
-    "reason": "Renames the workflow to AIDetent and its job to aidetent; with the content changed, the move to aidetent.yml is reported as a removal of detent.yml." }
+    "reason": "Renames the workflow to AIDetent and its job to aidetent; with the content changed, the move to aidetent.yml is reported as a removal of detent.yml." },
+  { "identity": "action.yml",
+    "baselineSeal": "sha256:e18c8407ac18ba0f37d41ea2c069526d30b58f674902c2b04d1eccdb81d3ba35",
+    "candidateSeal": "sha256:74cf9b2dc4b476bffbcd5755da2bf379be432127e7326d8faa1c513800dbf71d",
+    "reason": "Comments and the build step name use AIDetent and aidetent check." },
+  { "identity": "action/check.sh",
+    "baselineSeal": "sha256:b1e3b8732f6338ae34436298bd0dff8f86b70ad3b4634e758bb1f4aa3ae56a44",
+    "candidateSeal": "sha256:eef31bb600eab81d2d7199cfcfee3ad2d4421c87e7e423f95bdb2152095f4861",
+    "reason": "Comments and the build step name use AIDetent and aidetent check." },
+  { "identity": ".aidetent/protected.json",
+    "baselineSeal": "sha256:bde9e1b5661add10f09b8ba8899ceaeb5ac403ad20813c2d9153c6c26ab399ec",
+    "candidateSeal": "sha256:b762bfc08747c962e0b3fbe5e77ef56f6df775b4300cd06338cb96365d4d53d0",
+    "reason": "Moves the brief to aidetent-architectural-brief.md." },
+  { "identity": "prompts/architect.md",
+    "baselineSeal": "sha256:39df9eaa1138862994568f8f952ca36a2e0149569c13357f2f514c4cd94e3a08",
+    "candidateSeal": "sha256:6fccb7716a08b6dd64e85a5f2484b7412065b5b3e38d85475bdb0bfa1b5366be",
+    "reason": "Points the architect prompt at the renamed brief." }
 ] }

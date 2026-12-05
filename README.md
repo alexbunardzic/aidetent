@@ -199,7 +199,7 @@ src/domain/       pure core: Guarantee, GuaranteeSurface, classify,
 src/application/  the ports and the check use case — depends on ports,
                   never on adapters
 src/adapters/     git artifact source, prose extractor, and the readers
-                  and parsers for the two .detent files
+                  and parsers for the two .aidetent files
 src/cli/          composition root — the only module that wires concrete
                   adapters to ports
 tests/architecture/   boundary rules, enforced as tests
@@ -217,7 +217,7 @@ Boundary rules the architecture makes structurally impossible or test-caught:
 
 Every port gets both a fake and a real adapter, plus a **shared contract-test suite run against both** — so a green run against fakes cannot mask a broken adapter.
 
-The full reasoning, the fixed decisions, and the risks the design has to survive are in **[detent-architectural-brief.md](./detent-architectural-brief.md)**. Read that before proposing design changes; it states what is settled and what is open to counter.
+The full reasoning, the fixed decisions, and the risks the design has to survive are in **[aidetent-architectural-brief.md](./aidetent-architectural-brief.md)**. Read that before proposing design changes; it states what is settled and what is open to counter.
 
 ---
 
@@ -259,7 +259,7 @@ The repository declares what is protected in `.aidetent/protected.json`, and AID
   { "identity": "docs/spec.md",
     "baselineSeal": "sha256:…",
     "candidateSeal": "sha256:…",
-    "reason": "optional; ignored by Detent" }
+    "reason": "optional; ignored by AIDetent" }
 ] }
 ```
 

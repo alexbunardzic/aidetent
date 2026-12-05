@@ -15,8 +15,8 @@ inputs:
     description: Report format, human or json.
     default: human
 
-# Thin wiring only: fetch the two commits, build Detent, run the check. The
-# exit code of `detent check` is the result of this step.
+# Thin wiring only: fetch the two commits, build AIDetent, run the check. The
+# exit code of `aidetent check` is the result of this step.
 runs:
   using: composite
   steps:
@@ -34,7 +34,7 @@ runs:
         CANDIDATE: ${{ inputs.candidate }}
       run: git -C "$GITHUB_WORKSPACE" fetch --no-tags --depth=1 origin "$BASELINE" "$CANDIDATE"
 
-    - name: Build Detent
+    - name: Build AIDetent
       shell: bash
       working-directory: ${{ github.action_path }}
       run: npm ci --no-audit --no-fund && npm run build

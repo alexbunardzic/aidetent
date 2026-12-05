@@ -1,6 +1,6 @@
 import { Exception } from '../../domain/RatchetPolicy';
 
-// Parsers for the two .detent files, shared by every adapter that reads them
+// Parsers for the two .aidetent files, shared by every adapter that reads them
 // so that each source (filesystem, git ref) applies the same rules.
 
 // Fails closed: a manifest that is missing or malformed raises an error. It

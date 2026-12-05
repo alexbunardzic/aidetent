@@ -29,7 +29,7 @@ function sealOf(content: string): string {
   return g.seal as string;
 }
 
-function detent(argv: string[]) {
+function aidetent(argv: string[]) {
   const out: string[] = [];
   const err: string[] = [];
   const code = run(argv, { stdout: t => out.push(t), stderr: t => err.push(t) });
@@ -37,7 +37,7 @@ function detent(argv: string[]) {
 }
 
 function checkRepo(repo: FixtureRepo, baseline = repo.shas.base, candidate = repo.shas.cand) {
-  return detent(['check', '--repo', repo.dir, '--baseline', baseline, '--candidate', candidate]);
+  return aidetent(['check', '--repo', repo.dir, '--baseline', baseline, '--candidate', candidate]);
 }
 
 test('exits 0 when no protected file changed', () => {
@@ -138,7 +138,7 @@ test('a protected spec moved with an exception for the manifest change exits 0 a
 
 test('--format json prints the report as JSON and keeps the blocking exit code', () => {
   const repo = repoWith({ ...BASELINE, [SPEC]: SPEC_V2 });
-  const result = detent([
+  const result = aidetent([
     'check', '--repo', repo.dir, '--baseline', repo.shas.base, '--candidate', repo.shas.cand,
     '--format', 'json',
   ]);
@@ -175,21 +175,21 @@ test('exits 2 when the baseline has no protected-set manifest', () => {
 });
 
 test('exits 2 with usage when a ref argument is missing', () => {
-  const result = detent(['check', '--baseline', 'HEAD']);
+  const result = aidetent(['check', '--baseline', 'HEAD']);
 
   expect(result.code).toBe(2);
   expect(result.stderr).toContain('Usage: aidetent check');
 });
 
 test('exits 2 with usage for an unknown command', () => {
-  const result = detent(['verify']);
+  const result = aidetent(['verify']);
 
   expect(result.code).toBe(2);
   expect(result.stderr).toContain('Usage: aidetent check');
 });
 
 test('exits 2 with usage for an unknown format', () => {
-  const result = detent(['check', '--baseline', 'HEAD', '--candidate', 'HEAD', '--format', 'xml']);
+  const result = aidetent(['check', '--baseline', 'HEAD', '--candidate', 'HEAD', '--format', 'xml']);
 
   expect(result.code).toBe(2);
   expect(result.stderr).toContain('Usage: aidetent check');
