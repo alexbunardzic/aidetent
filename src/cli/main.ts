@@ -96,7 +96,7 @@ export function run(argv: readonly string[], output: CliOutput, now: Date = new 
     );
     return report.blocked ? EXIT_BLOCKED : EXIT_ALLOWED;
   } catch (e) {
-    output.stderr(`Detent: error: ${(e as Error).message}`);
+    output.stderr(`AIDetent: error: ${(e as Error).message}`);
     return EXIT_ERROR;
   }
 }
