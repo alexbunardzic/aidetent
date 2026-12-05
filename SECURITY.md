@@ -2,9 +2,9 @@
 
 ## Reporting a vulnerability
 
-Email [info@aidetent.com](mailto:info@aidetent.com) with "Detent security" in the subject. Do not open a public issue for a vulnerability.
+Email [info@aidetent.com](mailto:info@aidetent.com) with "AIDetent security" in the subject. Do not open a public issue for a vulnerability.
 
-Include the Detent version or commit, how to reproduce the problem, and what an attacker could do with it. We will acknowledge the report, keep you informed while we work on a fix, and credit you when the fix is released unless you ask us not to.
+Include the AIDetent version or commit, how to reproduce the problem, and what an attacker could do with it. We will acknowledge the report, keep you informed while we work on a fix, and credit you when the fix is released unless you ask us not to.
 
 ## Supported versions
 
@@ -12,7 +12,7 @@ Security fixes go into the latest release only.
 
 ## What counts as a vulnerability
 
-Detent is a gate, so the most serious problems are ways to get a change past it. Examples:
+AIDetent is a gate, so the most serious problems are ways to get a change past it. Examples:
 
 - a pull request that changes a protected file and is not blocked;
 - a change that removes a file from protection, or edits the manifest, in the same pull request without an exception;

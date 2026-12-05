@@ -1,8 +1,8 @@
-# Detent
+# AIDetent
 
 **A differential oracle that defends a trust boundary across time — over the entire specification surface.**
 
-Detent compares a sealed baseline of your specification artifacts against a proposed candidate and emits a verdict on whether the encoded guarantees were **strengthened, preserved, or silently weakened** — and whether protected meta-information was **altered without authorization**. It blocks the change when guarantees erode or protected knowledge is touched without sign-off.
+AIDetent compares a sealed baseline of your specification artifacts against a proposed candidate and emits a verdict on whether the encoded guarantees were **strengthened, preserved, or silently weakened** — and whether protected meta-information was **altered without authorization**. It blocks the change when guarantees erode or protected knowledge is touched without sign-off.
 
 [Watch the overview video (1:42)](https://aidetent.com/detent-promo.mp4)
 
@@ -20,7 +20,7 @@ Detent compares a sealed baseline of your specification artifacts against a prop
 - Every schema change needs human review.
 ```
 
-The pull request fails, and Detent reports why:
+The pull request fails, and AIDetent reports why:
 
 ```
 Detent: blocked
@@ -105,7 +105,7 @@ The suite is green. The guarantee is gone. Nothing in your pipeline noticed, bec
 
 The same failure mode reaches past tests. An agent that edits `CLAUDE.md`, a spec document, or a directive file is editing the instructions that govern how the system gets generated in the first place. Drift in any of it is the same disease wearing different clothes.
 
-Detent is the referee for that boundary.
+AIDetent is the referee for that boundary.
 
 ---
 
@@ -124,7 +124,7 @@ Four commitments the design rests on.
 
 **2. The verdict is a partial order, not a boolean.** A guarantee may be `Strengthened`, `Preserved`, `Weakened`, `Removed`, `Incomparable`, or `Added`. Only `Weakened` and `Removed` are drift-positive for executable artifacts. Modeling the verdict as pass/fail is a design failure.
 
-**3. For non-executable meta-information, governance replaces grading.** Nobody can machine-decide that one paragraph of prose is "weaker" than another, so Detent does not try. It enforces a seal: any change to protected meta-information not covered by an authorized, owner-approved exception is blocking drift, full stop. Change-without-authorization *is* the drift.
+**3. For non-executable meta-information, governance replaces grading.** Nobody can machine-decide that one paragraph of prose is "weaker" than another, so AIDetent does not try. It enforces a seal: any change to protected meta-information not covered by an authorized, owner-approved exception is blocking drift, full stop. Change-without-authorization *is* the drift.
 
 **4. A referee, not a player.** It detects, reports, and blocks with enough precision to act on. It does not auto-repair, rewrite code or prose, or feed fixes back into an agent loop — which would reintroduce the very drift it exists to catch.
 
@@ -134,7 +134,7 @@ The image holding these together is a **ratchet**: guarantees may tighten freely
 
 ## What it guards
 
-Detent does not guard tests alone. It guards the full **specification surface**. All three tiers are guarded; the tier determines what kind of verdict is possible, not whether the artifact is protected.
+AIDetent does not guard tests alone. It guards the full **specification surface**. All three tiers are guarded; the tier determines what kind of verdict is possible, not whether the artifact is protected.
 
 | Tier | Artifacts | Classification power | Verdict behavior |
 |---|---|---|---|
@@ -159,7 +159,7 @@ Two latency tiers, one oracle. Trigger adapters are thin wiring with no logic of
 
 Built strictly test-first: every test, including the architecture-boundary tests, is observed failing before the code that satisfies it. Each step's first failing test can be written using only already-built components or fakes, which is what makes "observe red first" honest rather than retrofitted.
 
-The order puts the prose and structured tiers ahead of tests. Free tools already block agents from deleting or loosening tests in an agent hook ([test-guard](https://github.com/kwangtaeko/test-guard), [assertion-guardian](https://github.com/ccdwyer/assertion-guardian)), and some also lock config and CI files or log overrides ([guardrails](https://github.com/ws42-sites/guardrails), [speclock](https://github.com/sgroy10/speclock)). None of the tools we have reviewed ties each change to a protected file to an owner-approved exception for that exact edit, checked in CI against a baseline the change cannot alter. Detent builds that first.
+The order puts the prose and structured tiers ahead of tests. Free tools already block agents from deleting or loosening tests in an agent hook ([test-guard](https://github.com/kwangtaeko/test-guard), [assertion-guardian](https://github.com/ccdwyer/assertion-guardian)), and some also lock config and CI files or log overrides ([guardrails](https://github.com/ws42-sites/guardrails), [speclock](https://github.com/sgroy10/speclock)). None of the tools we have reviewed ties each change to a protected file to an owner-approved exception for that exact edit, checked in CI against a baseline the change cannot alter. AIDetent builds that first.
 
 | # | Step | State |
 |---|---|---|
@@ -172,7 +172,7 @@ The order puts the prose and structured tiers ahead of tests. Free tools already
 | **A** | **Protect specification files — release 0.1** | |
 | 7 | Git adapter for `ArtifactSourcePort`, with a contract suite run against the fake and the real adapter | **Done** — reads committed objects only; an unknown ref is an error |
 | 8 | Prose extractor — identity is the path, seal is a hash of normalized content | **Done** — SHA-256; normalizes line endings and a leading BOM only |
-| 9 | `ProtectedSetPort` + `ExceptionStorePort` adapters, fail-closed. An exception authorizes one exact change: identity + baseline seal + candidate seal. The manifest is protected by Detent; the exceptions file is protected by CODEOWNERS review | **Done** — `.detent/protected.json` is read at the baseline, `.detent/exceptions.json` at the candidate |
+| 9 | `ProtectedSetPort` + `ExceptionStorePort` adapters, fail-closed. An exception authorizes one exact change: identity + baseline seal + candidate seal. The manifest is protected by AIDetent; the exceptions file is protected by CODEOWNERS review | **Done** — `.detent/protected.json` is read at the baseline, `.detent/exceptions.json` at the candidate |
 | 10 | Rename handling in `classify` — same seal at a new path is `Moved`, not `Removed` + `Added` | **Done** — the match must be one-to-one; the new path is read when the candidate manifest lists it |
 | 11 | Trigger adapters — CLI, GitHub Action, pre-commit | **Done** — `detent check` CLI (exit 0 allowed, 1 blocked, 2 error); GitHub Action, on `pull_request_target`, writing the verdict to the job summary; pre-commit hook |
 | **A.1** | **Agent hook — release 0.1.1** | |
@@ -226,7 +226,7 @@ The full reasoning, the fixed decisions, and the risks the design has to survive
 Stated up front, because each of these is a reasonable thing to expect and none of them is coming:
 
 - **Auto-repair or agent-fix loops.** Referee, not player.
-- **Semantic grading of prose.** Detent governs prose by authorized-change detection, never by judging whether a wording change is weaker.
+- **Semantic grading of prose.** AIDetent governs prose by authorized-change detection, never by judging whether a wording change is weaker.
 - A constraint language as a product, its compiler, or generated tests.
 - Scoring and radar visualization. The idea returns later as analytics; the code does not.
 - Multi-language adapters beyond the TypeScript target.
@@ -248,7 +248,7 @@ Run a check from inside the repository you want to guard:
 node <path-to-detent>/dist/src/cli/main.js check --baseline <ref> --candidate <ref> [--repo <dir>] [--format human|json]
 ```
 
-The repository declares what is protected in `.detent/protected.json`, and Detent reads that file at the baseline ref, so a candidate cannot unprotect a file in the same change. Exceptions live in `.detent/exceptions.json`, read at the candidate ref, and are protected by CODEOWNERS review rather than by the seal.
+The repository declares what is protected in `.detent/protected.json`, and AIDetent reads that file at the baseline ref, so a candidate cannot unprotect a file in the same change. Exceptions live in `.detent/exceptions.json`, read at the candidate ref, and are protected by CODEOWNERS review rather than by the seal.
 
 ```json
 { "protected": ["CLAUDE.md", "docs/spec.md", ".detent/protected.json"] }
@@ -277,7 +277,7 @@ The seal works on any text file, not only Markdown. Protect the files that contr
 
 Until the structured tier arrives, any change to `.claude/settings.json` is blocked, including one that tightens a rule.
 
-To move a protected file, move it and change its path in `.detent/protected.json` in the same change. Detent reads the new path from the candidate's manifest and reports the file as `Moved`, which does not block. The manifest edit itself does block, so the move needs one exception, for the manifest. If the file's content changes during the move, or the same content appears at more than one path, Detent reports `Removed` and `Added` instead.
+To move a protected file, move it and change its path in `.detent/protected.json` in the same change. AIDetent reads the new path from the candidate's manifest and reports the file as `Moved`, which does not block. The manifest edit itself does block, so the move needs one exception, for the manifest. If the file's content changes during the move, or the same content appears at more than one path, AIDetent reports `Removed` and `Added` instead.
 
 A blocked change prints the two seals an exception for it has to name. A `candidateSeal` of `null` authorizes a removal. The exit code is `0` when the change is allowed, `1` when it is blocked, and `2` on an error such as an unknown ref or a missing or malformed manifest.
 
@@ -301,9 +301,9 @@ jobs:
       - uses: alexbunardzic/aidetent@v0.1.0
 ```
 
-The action fetches the pull request's base and head commits, builds Detent, and runs `detent check` on them. The job fails when the check exits `1` or `2`. Inputs `baseline`, `candidate` and `format` override the defaults.
+The action fetches the pull request's base and head commits, builds AIDetent, and runs `detent check` on them. The job fails when the check exits `1` or `2`. Inputs `baseline`, `candidate` and `format` override the defaults.
 
-Use `pull_request_target`, not `pull_request`. On `pull_request`, GitHub runs the workflow file from the pull request itself, so a pull request can edit the workflow and turn its own check off. On `pull_request_target`, the workflow and the pinned Detent version come from the base branch. This is safe here because Detent only reads git objects from the pull request and never runs its code.
+Use `pull_request_target`, not `pull_request`. On `pull_request`, GitHub runs the workflow file from the pull request itself, so a pull request can edit the workflow and turn its own check off. On `pull_request_target`, the workflow and the pinned AIDetent version come from the base branch. This is safe here because AIDetent only reads git objects from the pull request and never runs its code.
 
 To make the check enforce anything, mark the `detent` job as a required status check in the base branch's protection rules, and require code-owner review so that `.github/CODEOWNERS` governs `.detent/exceptions.json`. The workflow first runs on pull requests opened after it reaches the base branch.
 

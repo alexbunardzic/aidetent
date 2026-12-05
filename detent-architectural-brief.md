@@ -1,4 +1,4 @@
-# Architectural Brief — Detent
+# Architectural Brief — AIDetent
 
 **A differential oracle that defends a trust boundary across time — over the entire specification surface.**
 
@@ -7,7 +7,7 @@
 **Document type:** architectural brief (intent + boundaries). The agency owns detailed design.
 **Status:** for implementation scoping.
 
-> **Note:** The implementing agency is a set of AI coding agents. They built Detent from this brief, test-first, under the role prompts in [`prompts/`](./prompts/).
+> **Note:** The implementing agency is a set of AI coding agents. They built AIDetent from this brief, test-first, under the role prompts in [`prompts/`](./prompts/).
 
 ---
 
@@ -21,7 +21,7 @@ The rationale behind these decisions will be briefed verbally; this document sta
 
 ## 2. The product in one sentence
 
-Detent compares a **trusted baseline** of a system's **specification artifacts** against a **proposed candidate** and emits a verdict on whether the encoded guarantees have been **strengthened, preserved, or silently weakened** — and whether protected meta-information has been **altered without authorization** — blocking the change when guarantees erode or protected knowledge is touched without sign-off.
+AIDetent compares a **trusted baseline** of a system's **specification artifacts** against a **proposed candidate** and emits a verdict on whether the encoded guarantees have been **strengthened, preserved, or silently weakened** — and whether protected meta-information has been **altered without authorization** — blocking the change when guarantees erode or protected knowledge is touched without sign-off.
 
 It is the mechanism that catches an AI coding agent (or any actor) quietly relaxing a test, deleting an assertion, **or editing the meta-information that governs how the system is generated** — in order to make new work pass or proceed unimpeded.
 
@@ -29,9 +29,9 @@ It is the mechanism that catches an AI coding agent (or any actor) quietly relax
 
 ## 3. Scope of "specification artifact" **[FIXED]**
 
-Detent does **not** guard tests alone. It guards the full **specification surface**: the body of meta-information that governs how the system is generated, reversed, and re-generated. Drift in any of it is the same disease wearing different clothes.
+AIDetent does **not** guard tests alone. It guards the full **specification surface**: the body of meta-information that governs how the system is generated, reversed, and re-generated. Drift in any of it is the same disease wearing different clothes.
 
-Artifacts fall into three **classification-power tiers**. The tier determines what kind of verdict Detent can issue — not whether the artifact is guarded. All three are guarded.
+Artifacts fall into three **classification-power tiers**. The tier determines what kind of verdict AIDetent can issue — not whether the artifact is guarded. All three are guarded.
 
 | Tier | Artifact kinds (examples) | Classification power | Verdict behavior |
 |---|---|---|---|
@@ -51,11 +51,11 @@ Four framing commitments are non-negotiable because the entire design depends on
 
 2. **The verdict is a partial order, not a boolean.** A guarantee may be `Strengthened`, `Preserved`, `Weakened`, `Removed`, `Incomparable`, or `Added`. Only `Weakened` and `Removed` are drift-positive for executable artifacts. Modeling the verdict as pass/fail is a design failure.
 
-3. **For non-executable meta-information, governance replaces grading.** Where severity cannot be machine-decided (prose, and the undecidable portion of structured artifacts), Detent does **not** attempt to prove "weaker." It enforces a **seal**: any change to protected meta-information that is not covered by an authorized, owner-approved exception is **blocking drift**, full stop. Unauthorized trespassing on protected meta-information is always a show-stopper. There is no advisory/severity classification of prose in scope — change-without-authorization *is* the drift.
+3. **For non-executable meta-information, governance replaces grading.** Where severity cannot be machine-decided (prose, and the undecidable portion of structured artifacts), AIDetent does **not** attempt to prove "weaker." It enforces a **seal**: any change to protected meta-information that is not covered by an authorized, owner-approved exception is **blocking drift**, full stop. Unauthorized trespassing on protected meta-information is always a show-stopper. There is no advisory/severity classification of prose in scope — change-without-authorization *is* the drift.
 
 4. **The tool is a referee, not a player.** It detects, reports, and blocks with enough precision for a human or an agent to act on. It does **not** auto-repair, rewrite code or prose, or feed fixes back into an agent loop. Refereeing is the entire scope.
 
-The product metaphor that holds these together: Detent is a **ratchet on the guarantee-set and the specification surface** — guarantees may tighten freely; protected meta-information may change only through explicit, visible authorization. Neither may loosen or be silently altered.
+The product metaphor that holds these together: AIDetent is a **ratchet on the guarantee-set and the specification surface** — guarantees may tighten freely; protected meta-information may change only through explicit, visible authorization. Neither may loosen or be silently altered.
 
 ---
 
@@ -198,7 +198,7 @@ Stated as constraints on the design, in priority order:
 ## 14. Out of scope (this engagement)
 
 - Auto-repair / agent-fix loops (referee-not-player).
-- **Semantic/NLP grading of prose meta-information** — Detent governs prose by *authorized-change detection*, never by judging whether a wording change is "weaker." No advisory severity classifier for prose in scope.
+- **Semantic/NLP grading of prose meta-information** — AIDetent governs prose by *authorized-change detection*, never by judging whether a wording change is "weaker." No advisory severity classifier for prose in scope.
 - The ACL constraint language as a product, its compiler, and generated tests.
 - The radar/scoring visualization.
 - Multi-language adapters beyond the TS target.
@@ -207,4 +207,4 @@ Stated as constraints on the design, in priority order:
 
 ## 15. Note on service virtualization (anticipated agency question)
 
-Service virtualization tools (e.g. Mountebank, WireMock) are **not** appropriate here and are out of scope. They virtualize dependencies across a **network protocol**; Detent has no networked dependency — git, filesystem, test runner, mutation engine, and clock are all **local side-effects** behind ports. In-process fakes plus the per-port contract suites (§10) are the correct, lighter approach. Service virtualization would only become relevant if a future hosted component introduced a genuine remote API, and even then scoped to that one boundary in integration tests.
+Service virtualization tools (e.g. Mountebank, WireMock) are **not** appropriate here and are out of scope. They virtualize dependencies across a **network protocol**; AIDetent has no networked dependency — git, filesystem, test runner, mutation engine, and clock are all **local side-effects** behind ports. In-process fakes plus the per-port contract suites (§10) are the correct, lighter approach. Service virtualization would only become relevant if a future hosted component introduced a genuine remote API, and even then scoped to that one boundary in integration tests.
