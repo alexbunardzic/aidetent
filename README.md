@@ -259,7 +259,7 @@ The repository declares what is protected in `.aidetent/protected.json`, and AID
   { "identity": "docs/spec.md",
     "baselineSeal": "sha256:…",
     "candidateSeal": "sha256:…",
-    "reason": "optional; ignored by Detent" }
+    "reason": "optional; ignored by AIDetent" }
 ] }
 ```
 
