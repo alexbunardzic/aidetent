@@ -129,7 +129,14 @@ export function run(
   readStdin: () => string = () => fs.readFileSync(0, 'utf8'),
 ): number {
   if (argv[0] === 'hook' && argv[1] === 'pre-tool-use') {
-    return preToolUse(JSON.parse(readStdin()) as PreToolUseInput, output);
+    // Claude Code lets the call through on any exit code but 2, so an error
+    // here exits 2 to fail closed.
+    try {
+      return preToolUse(JSON.parse(readStdin()) as PreToolUseInput, output);
+    } catch (e) {
+      output.stderr(`AIDetent: error: ${(e as Error).message}`);
+      return EXIT_HOOK_BLOCKED;
+    }
   }
 
   const args = parseCheckArgs(argv);
