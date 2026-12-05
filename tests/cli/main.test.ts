@@ -178,19 +178,19 @@ test('exits 2 with usage when a ref argument is missing', () => {
   const result = detent(['check', '--baseline', 'HEAD']);
 
   expect(result.code).toBe(2);
-  expect(result.stderr).toContain('Usage: detent check');
+  expect(result.stderr).toContain('Usage: aidetent check');
 });
 
 test('exits 2 with usage for an unknown command', () => {
   const result = detent(['verify']);
 
   expect(result.code).toBe(2);
-  expect(result.stderr).toContain('Usage: detent check');
+  expect(result.stderr).toContain('Usage: aidetent check');
 });
 
 test('exits 2 with usage for an unknown format', () => {
   const result = detent(['check', '--baseline', 'HEAD', '--candidate', 'HEAD', '--format', 'xml']);
 
   expect(result.code).toBe(2);
-  expect(result.stderr).toContain('Usage: detent check');
+  expect(result.stderr).toContain('Usage: aidetent check');
 });
