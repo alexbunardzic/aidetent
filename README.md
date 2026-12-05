@@ -6,7 +6,7 @@ AIDetent compares a sealed baseline of your specification artifacts against a pr
 
 [Watch the overview video (1:42)](https://aidetent.com/detent-promo.mp4)
 
-> **Status: release 0.1.1.** `aidetent check` runs against a real git repository and blocks unauthorized changes to protected prose files. `classify` currently compares seals; strength grading is not built yet. A GitHub Action runs the check on pull requests and a pre-commit hook runs it on staged changes. A Claude Code `PreToolUse` hook, which blocks the agent's writes to protected files, is on `main` and ships in 0.1.2. See [Status](#status) before opening issues.
+> **Status: release 0.1.2.** `aidetent check` runs against a real git repository and blocks unauthorized changes to protected prose files. `classify` currently compares seals; strength grading is not built yet. A GitHub Action runs the check on pull requests, a pre-commit hook runs it on staged changes, and a Claude Code `PreToolUse` hook blocks the agent's writes to protected files. See [Status](#status) before opening issues.
 
 ---
 
@@ -62,7 +62,7 @@ The two seals identify the file as it was and as the pull request changes it. An
        runs-on: ubuntu-latest
        steps:
          - uses: actions/checkout@v7
-         - uses: alexbunardzic/aidetent@v0.1.1
+         - uses: alexbunardzic/aidetent@v0.1.2
    ```
 
 3. Give the exceptions file an owner in `.github/CODEOWNERS`. Name at least two people, since the author of a pull request cannot approve it:
@@ -298,7 +298,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: alexbunardzic/aidetent@v0.1.1
+      - uses: alexbunardzic/aidetent@v0.1.2
 ```
 
 The action fetches the pull request's base and head commits, builds AIDetent, and runs `aidetent check` on them. The job fails when the check exits `1` or `2`. Inputs `baseline`, `candidate` and `format` override the defaults.
