@@ -79,3 +79,20 @@ test.each(['Edit', 'MultiEdit'])('blocks %s on a protected file', toolName => {
 
   expect(result.code).toBe(2);
 });
+
+test('blocks NotebookEdit on a protected notebook, which it names in notebook_path', () => {
+  const notebook = 'analysis.ipynb';
+  const repo = guardedRepo({
+    [notebook]: '{}\n',
+    [MANIFEST]: JSON.stringify({ protected: [notebook, MANIFEST] }),
+  });
+
+  const result = hook({
+    tool_name: 'NotebookEdit',
+    cwd: repo.dir,
+    tool_input: { notebook_path: path.join(repo.dir, notebook), new_source: 'x' },
+  });
+
+  expect(result.code).toBe(2);
+  expect(result.stderr).toContain(`${notebook} is protected by AIDetent`);
+});
