@@ -22,5 +22,9 @@
   { "identity": "action.yml",
     "baselineSeal": "sha256:a447134d62f5fb20a8a4f66352f099cd242668d9eb66f423be0b4ddd7de0429c",
     "candidateSeal": "sha256:f04e913e696e625c664a037cb2bb95381aa777b1b5004232ab68d3a71987d937",
-    "reason": "Runs on Node 24 with actions/setup-node@v7 and no package cache, replacing deprecated Node 20; adds Marketplace branding (lock icon, blue)." }
+    "reason": "Runs on Node 24 with actions/setup-node@v7 and no package cache, replacing deprecated Node 20; adds Marketplace branding (lock icon, blue)." },
+  { "identity": ".github/CODEOWNERS",
+    "baselineSeal": "sha256:27be4f21d37b3d3984eaaddd3751ff25fb83e4dcc089311245b4cd2c68eb1cec",
+    "candidateSeal": "sha256:6302f499b17360a92771823867e57e73defa3ea132ec6b020ec3178fa86b992a",
+    "reason": "Adds Ludzilla as a second code owner of the exceptions file, so exceptions can be approved by someone other than their author." }
 ] }
