@@ -1,7 +1,7 @@
 import { ArtifactSourcePort, ExceptionStorePort, ProtectedSetPort } from '../../application/ports';
 import { parseExceptionStore, parseProtectedManifest } from '../config/aidetentFiles';
 
-// Read the .detent files through ArtifactSourcePort at a fixed ref, so the
+// Read the .aidetent files through ArtifactSourcePort at a fixed ref, so the
 // caller decides which side of the comparison each file is trusted from.
 
 export function refProtectedSet(

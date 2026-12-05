@@ -1,10 +1,10 @@
-import { refExceptionStore, refProtectedSet } from '../../../src/adapters/ref/RefDetentFiles';
+import { refExceptionStore, refProtectedSet } from '../../../src/adapters/ref/RefAidetentFiles';
 import { exceptionStoreContract } from '../../contracts/exceptionStoreContract';
 import { protectedSetContract } from '../../contracts/protectedSetContract';
 import { fakePorts } from '../../fakes/ports';
 
-const MANIFEST = '.detent/protected.json';
-const STORE = '.detent/exceptions.json';
+const MANIFEST = '.aidetent/protected.json';
+const STORE = '.aidetent/exceptions.json';
 
 function sourceWith(refs: Record<string, Record<string, string>>) {
   return fakePorts({ refs }).artifacts;
