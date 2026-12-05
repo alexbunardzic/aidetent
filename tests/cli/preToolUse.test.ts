@@ -67,3 +67,15 @@ test('allows a Read of a protected file', () => {
 
   expect(result.code).toBe(0);
 });
+
+test.each(['Edit', 'MultiEdit'])('blocks %s on a protected file', toolName => {
+  const repo = guardedRepo();
+
+  const result = hook({
+    tool_name: toolName,
+    cwd: repo.dir,
+    tool_input: { file_path: path.join(repo.dir, SPEC) },
+  });
+
+  expect(result.code).toBe(2);
+});
