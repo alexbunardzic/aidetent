@@ -91,7 +91,7 @@ test('a clean report does not render as blocked', () => {
     buildReport([{ identity: 'CLAUDE.md', verdict: 'Preserved', blocking: false }]),
   );
 
-  expect(rendered).toBe('Detent: no drift detected');
+  expect(rendered).toBe('AIDetent: no drift detected');
 });
 
 test('warnings and authorized changes render even when nothing blocks', () => {
@@ -104,7 +104,7 @@ test('warnings and authorized changes render even when nothing blocks', () => {
 
   expect(rendered).toBe(
     [
-      'Detent: no blocking drift',
+      'AIDetent: no blocking drift',
       '',
       'Warnings:',
       '  - a.test.ts::x changed in a way that could not be compared',
@@ -157,7 +157,7 @@ test('the human rendering prints both seals under each blocking item', () => {
 
   expect(rendered).toBe(
     [
-      'Detent: blocked',
+      'AIDetent: blocked',
       '',
       'Blocking:',
       '  - CLAUDE.md changed without an authorized exception',
@@ -217,7 +217,7 @@ test('the human rendering lists moved files without reporting drift', () => {
 
   expect(rendered).toBe(
     [
-      'Detent: no drift detected',
+      'AIDetent: no drift detected',
       '',
       'Moved:',
       '  - CLAUDE.md was moved to docs/CLAUDE.md',

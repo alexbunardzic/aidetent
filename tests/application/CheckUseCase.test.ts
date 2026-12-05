@@ -8,7 +8,7 @@ const REQUEST = { baselineRef: 'HEAD', candidateRef: 'WORKTREE', now: NOW };
 test('with nothing protected, the check reports no drift', () => {
   const ports = fakePorts({ protectedPaths: [], refs: { HEAD: {}, WORKTREE: {} } });
 
-  expect(renderHuman(check(ports, REQUEST))).toBe('Detent: no drift detected');
+  expect(renderHuman(check(ports, REQUEST))).toBe('AIDetent: no drift detected');
 });
 
 test('a protected file identical in both refs is not blocked', () => {
