@@ -6,7 +6,7 @@ AIDetent compares a sealed baseline of your specification artifacts against a pr
 
 [Watch the overview video (1:42)](https://aidetent.com/detent-promo.mp4)
 
-> **Status: release 0.1.1.** `aidetent check` runs against a real git repository and blocks unauthorized changes to protected prose files. `classify` currently compares seals; strength grading is not built yet. A GitHub Action runs the check on pull requests and a pre-commit hook runs it on staged changes; the `PreToolUse` trigger is planned for 0.1.2. See [Status](#status) before opening issues.
+> **Status: release 0.1.1.** `aidetent check` runs against a real git repository and blocks unauthorized changes to protected prose files. `classify` currently compares seals; strength grading is not built yet. A GitHub Action runs the check on pull requests and a pre-commit hook runs it on staged changes. A Claude Code `PreToolUse` hook, which blocks the agent's writes to protected files, is on `main` and ships in 0.1.2. See [Status](#status) before opening issues.
 
 ---
 
@@ -176,7 +176,7 @@ The order puts the prose and structured tiers ahead of tests. Free tools already
 | 10 | Rename handling in `classify` — same seal at a new path is `Moved`, not `Removed` + `Added` | **Done** — the match must be one-to-one; the new path is read when the candidate manifest lists it |
 | 11 | Trigger adapters — CLI, GitHub Action, pre-commit | **Done** — `aidetent check` CLI (exit 0 allowed, 1 blocked, 2 error); GitHub Action, on `pull_request_target`, writing the verdict to the job summary; pre-commit hook |
 | **A.1** | **Agent hook — release 0.1.2** | |
-| 11a | `PreToolUse` trigger adapter for Claude Code | Planned |
+| 11a | `PreToolUse` trigger adapter for Claude Code | **Done** — `aidetent hook pre-tool-use` blocks `Write`, `Edit`, `MultiEdit` and `NotebookEdit` on a file protected at `HEAD`; fails closed |
 | **B** | **Config and thresholds — release 0.2** | |
 | 12 | Strength descriptors for structured guarantees — numeric thresholds with a direction, and rule sets. `Strengthened` / `Weakened` where decidable, `Incomparable` otherwise | Planned |
 | 13 | Structured extractor — `.claude/settings.json` deny rules, Jest `coverageThreshold`, `tsconfig` strict flags, ESLint rule levels | Planned |
@@ -319,6 +319,23 @@ cp <path-to-aidetent>/hooks/pre-commit .git/hooks/pre-commit
 ```
 
 `git commit --no-verify` skips the hook, which is why the CI check is the point of enforcement.
+
+### Stopping Claude Code before it writes a protected file
+
+`aidetent hook pre-tool-use` is a Claude Code `PreToolUse` hook. Claude Code runs it before each `Write`, `Edit`, `MultiEdit` or `NotebookEdit` call. When the file the call would write is listed in `.aidetent/protected.json` at `HEAD`, the hook exits `2`, Claude Code cancels the call, and the agent is told which file is protected. Changing a protected file stays with a person, who records an exception as above; the hook does not read exceptions, because the content an edit would produce is not on disk when the hook runs. If the manifest cannot be read, the hook blocks every write and reports why.
+
+Register it in `.claude/settings.json`, and protect that file too:
+
+```json
+{ "hooks": {
+  "PreToolUse": [
+    { "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+      "hooks": [ { "type": "command", "command": "aidetent hook pre-tool-use" } ] }
+  ]
+} }
+```
+
+Like the pre-commit hook, it calls `aidetent` from `PATH`. It does not see files changed through the `Bash` tool, such as with `sed -i`, `mv` or `rm`; the pre-commit hook and the CI check catch those.
 
 TypeScript, Jest, `ts-jest`. Jest is a deliberate choice rather than a default: the test extractor has to be tuned to the framework users actually run, and dogfooding against Jest keeps it on target.
 

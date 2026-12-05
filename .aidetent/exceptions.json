@@ -26,5 +26,9 @@
   { "identity": "prompts/architect.md",
     "baselineSeal": "sha256:39df9eaa1138862994568f8f952ca36a2e0149569c13357f2f514c4cd94e3a08",
     "candidateSeal": "sha256:6fccb7716a08b6dd64e85a5f2484b7412065b5b3e38d85475bdb0bfa1b5366be",
-    "reason": "Points the architect prompt at the renamed brief." }
+    "reason": "Points the architect prompt at the renamed brief." },
+  { "identity": "aidetent-architectural-brief.md",
+    "baselineSeal": "sha256:02034f1354535146d3aee3d797479119a7116e79377dd8b191a73d905449dd9a",
+    "candidateSeal": "sha256:587b232c3c54a792d2879ba069a09f608d910cd8e67af47316d1dee44ce8fd28",
+    "reason": "The brief records the PreToolUse hook as built." }
 ] }
