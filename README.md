@@ -320,6 +320,23 @@ cp <path-to-aidetent>/hooks/pre-commit .git/hooks/pre-commit
 
 `git commit --no-verify` skips the hook, which is why the CI check is the point of enforcement.
 
+### Stopping Claude Code before it writes a protected file
+
+`aidetent hook pre-tool-use` is a Claude Code `PreToolUse` hook. Claude Code runs it before each `Write`, `Edit`, `MultiEdit` or `NotebookEdit` call. When the file the call would write is listed in `.aidetent/protected.json` at `HEAD`, the hook exits `2`, Claude Code cancels the call, and the agent is told which file is protected. Changing a protected file stays with a person, who records an exception as above; the hook does not read exceptions, because the content an edit would produce is not on disk when the hook runs. If the manifest cannot be read, the hook blocks every write and reports why.
+
+Register it in `.claude/settings.json`, and protect that file too:
+
+```json
+{ "hooks": {
+  "PreToolUse": [
+    { "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+      "hooks": [ { "type": "command", "command": "aidetent hook pre-tool-use" } ] }
+  ]
+} }
+```
+
+Like the pre-commit hook, it calls `aidetent` from `PATH`. It does not see files changed through the `Bash` tool, such as with `sed -i`, `mv` or `rm`; the pre-commit hook and the CI check catch those.
+
 TypeScript, Jest, `ts-jest`. Jest is a deliberate choice rather than a default: the test extractor has to be tuned to the framework users actually run, and dogfooding against Jest keeps it on target.
 
 ---
