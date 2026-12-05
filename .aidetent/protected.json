@@ -1,7 +1,7 @@
 { "protected": [
   "prompts/CLAUDE.md",
   "prompts/architect.md",
-  "detent-architectural-brief.md",
+  "aidetent-architectural-brief.md",
   "action.yml",
   "action/check.sh",
   ".github/workflows/aidetent.yml",

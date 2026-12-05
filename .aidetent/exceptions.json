@@ -18,5 +18,9 @@
   { "identity": "action/check.sh",
     "baselineSeal": "sha256:b1e3b8732f6338ae34436298bd0dff8f86b70ad3b4634e758bb1f4aa3ae56a44",
     "candidateSeal": "sha256:eef31bb600eab81d2d7199cfcfee3ad2d4421c87e7e423f95bdb2152095f4861",
-    "reason": "Comments and the build step name use AIDetent and aidetent check." }
+    "reason": "Comments and the build step name use AIDetent and aidetent check." },
+  { "identity": ".aidetent/protected.json",
+    "baselineSeal": "sha256:bde9e1b5661add10f09b8ba8899ceaeb5ac403ad20813c2d9153c6c26ab399ec",
+    "candidateSeal": "sha256:b762bfc08747c962e0b3fbe5e77ef56f6df775b4300cd06338cb96365d4d53d0",
+    "reason": "Moves the brief to aidetent-architectural-brief.md." }
 ] }
