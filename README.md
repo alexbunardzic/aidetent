@@ -73,6 +73,8 @@ The two seals identify the file as it was and as the pull request changes it. An
 
 4. In the default branch's protection rules, mark the `detent` job as a required status check and require review from code owners.
 
+5. If the repository is public, allow `pull_request_target` in an Actions policy: **Settings → Actions → Policies**, create a policy with enforcement **Active** for this repository, and under **Restrict events** allow `pull_request_target` along with every other event your workflows use. GitHub blocks `pull_request_target` in public repositories that have no such policy. Without it the workflow fails before it starts, the `detent` check never reports, and every pull request waits on it. Private repositories are not affected.
+
 To approve a blocked change, add an exception to `.detent/exceptions.json` in the same pull request, naming the seals from the report:
 
 ```json
