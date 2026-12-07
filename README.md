@@ -4,7 +4,7 @@
 
 AIDetent compares a sealed baseline of your specification artifacts against a proposed candidate and emits a verdict on whether the encoded guarantees were **strengthened, preserved, or silently weakened** — and whether protected meta-information was **altered without authorization**. It blocks the change when guarantees erode or protected knowledge is touched without sign-off.
 
-[Watch the overview video (1:42)](https://aidetent.com/detent-promo.mp4)
+[Watch the overview video (1:42)](https://aidetent.com/aidetent-promo.mp4)
 
 > **Status: release 0.1.2.** `aidetent check` runs against a real git repository and blocks unauthorized changes to protected prose files. `classify` currently compares seals; strength grading is not built yet. A GitHub Action runs the check on pull requests, a pre-commit hook runs it on staged changes, and a Claude Code `PreToolUse` hook blocks the agent's writes to protected files. See [Status](#status) before opening issues.
 
