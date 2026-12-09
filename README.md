@@ -1,8 +1,10 @@
 # AIDetent
 
-**A differential oracle that defends a trust boundary across time — over the entire specification surface.**
+**Your agent got the build green. Did it edit `CLAUDE.md` to get there?**
 
-AIDetent compares a sealed baseline of your specification artifacts against a proposed candidate and emits a verdict on whether the encoded guarantees were **strengthened, preserved, or silently weakened** — and whether protected meta-information was **altered without authorization**. It blocks the change when guarantees erode or protected knowledge is touched without sign-off.
+AIDetent seals the files you list. A pull request that changes one fails unless a code owner approves that exact edit. A Claude Code hook stops the agent before it writes the file.
+
+Source-available under [FSL-1.1](https://github.com/alexbunardzic/aidetent/blob/main/LICENSE.md), converting to Apache 2.0 after two years; free to use on your own repositories.
 
 [Watch the overview video (1:42)](https://aidetent.com/aidetent-promo.mp4)
 
@@ -110,6 +112,8 @@ AIDetent is the referee for that boundary.
 ---
 
 ## The mental model
+
+The full design is **a differential oracle that defends a trust boundary across time — over the entire specification surface.** It compares a sealed baseline of your specification artifacts against a proposed candidate and emits a verdict on whether the encoded guarantees were **strengthened, preserved, or silently weakened** — and whether protected meta-information was **altered without authorization**. It blocks the change when guarantees erode or protected knowledge is touched without sign-off. Release 0.1.3 builds the authorization check, for prose and any other text file. Grading arrives in later releases (see [Status](#status)).
 
 Four commitments the design rests on.
 
