@@ -6,7 +6,7 @@ AIDetent compares a sealed baseline of your specification artifacts against a pr
 
 [Watch the overview video (1:42)](https://aidetent.com/aidetent-promo.mp4)
 
-> **Status: release 0.1.2.** `aidetent check` runs against a real git repository and blocks unauthorized changes to protected prose files. `classify` currently compares seals; strength grading is not built yet. A GitHub Action runs the check on pull requests, a pre-commit hook runs it on staged changes, and a Claude Code `PreToolUse` hook blocks the agent's writes to protected files. See [Status](#status) before opening issues.
+> **Status: release 0.1.3.** `aidetent check` runs against a real git repository and blocks unauthorized changes to protected prose files. `classify` currently compares seals; strength grading is not built yet. A GitHub Action runs the check on pull requests, a pre-commit hook runs it on staged changes, and a Claude Code `PreToolUse` hook blocks the agent's writes to protected files. The command installs from npm (`npm install -g aidetent`). See [Status](#status) before opening issues.
 
 ---
 
