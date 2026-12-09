@@ -62,7 +62,7 @@ The two seals identify the file as it was and as the pull request changes it. An
        runs-on: ubuntu-latest
        steps:
          - uses: actions/checkout@v7
-         - uses: alexbunardzic/aidetent@v0.1.2
+         - uses: alexbunardzic/aidetent@v0.1.3
    ```
 
 3. Give the exceptions file an owner in `.github/CODEOWNERS`. Name at least two people, since the author of a pull request cannot approve it:
@@ -298,7 +298,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: alexbunardzic/aidetent@v0.1.2
+      - uses: alexbunardzic/aidetent@v0.1.3
 ```
 
 The action fetches the pull request's base and head commits, builds AIDetent, and runs `aidetent check` on them. The job fails when the check exits `1` or `2`. Inputs `baseline`, `candidate` and `format` override the defaults.
@@ -307,16 +307,28 @@ Use `pull_request_target`, not `pull_request`. On `pull_request`, GitHub runs th
 
 To make the check enforce anything, mark the `aidetent` job as a required status check in the base branch's protection rules, and require code-owner review so that `.github/CODEOWNERS` governs `.aidetent/exceptions.json`. The workflow first runs on pull requests opened after it reaches the base branch.
 
+### Installing the command
+
+The GitHub Action builds AIDetent itself and needs no installation. The pre-commit hook and the Claude Code hook call `aidetent` from `PATH`, so install it globally on each machine that runs them:
+
+```bash
+npm install -g aidetent@0.1.3
+```
+
+It needs Node 20 or later. The hooks are installed with the package, in `$(npm root -g)/aidetent/hooks`.
+
 ### Running it before each commit
 
 `hooks/pre-commit` checks what is staged against `HEAD` and blocks the commit when the check exits `1` or `2`. It turns the index into a temporary commit object with `git write-tree` and `git commit-tree`, which do not move `HEAD`, a branch or the index, so unstaged edits do not affect the result. An exception staged in `.aidetent/exceptions.json` counts, because exceptions are read from the candidate.
 
-The hook calls `aidetent` from `PATH`. Commit `.aidetent/protected.json` before installing the hook: if `HEAD` has no manifest, the check exits `2` and every commit is blocked. Then install it with one of:
+The hook calls `aidetent` from `PATH` (see [Installing the command](#installing-the-command)); if the command is missing, the hook fails and every commit is blocked. Commit `.aidetent/protected.json` before installing the hook: if `HEAD` has no manifest, the check exits `2` and every commit is blocked. Then install it with one of:
 
 ```bash
-git config core.hooksPath <path-to-aidetent>/hooks
-cp <path-to-aidetent>/hooks/pre-commit .git/hooks/pre-commit
+git config core.hooksPath "$(npm root -g)/aidetent/hooks"
+cp "$(npm root -g)/aidetent/hooks/pre-commit" .git/hooks/pre-commit
 ```
+
+`core.hooksPath` makes git ignore the hooks in `.git/hooks`. The `cp` form keeps them, but replaces an existing `pre-commit` hook.
 
 `git commit --no-verify` skips the hook, which is why the CI check is the point of enforcement.
 
@@ -335,7 +347,7 @@ Register it in `.claude/settings.json`, and protect that file too:
 } }
 ```
 
-Like the pre-commit hook, it calls `aidetent` from `PATH`. It does not see files changed through the `Bash` tool, such as with `sed -i`, `mv` or `rm`; the pre-commit hook and the CI check catch those.
+Like the pre-commit hook, it calls `aidetent` from `PATH`. If the command is missing, this hook blocks nothing: Claude Code cancels a call only when the hook exits `2`, a missing command exits `127`, and the write goes ahead. Run `which aidetent` in the shell Claude Code uses to confirm it is installed. The CI check still blocks the change at the pull request. The hook does not see files changed through the `Bash` tool, such as with `sed -i`, `mv` or `rm`; the pre-commit hook and the CI check catch those.
 
 TypeScript, Jest, `ts-jest`. Jest is a deliberate choice rather than a default: the test extractor has to be tuned to the framework users actually run, and dogfooding against Jest keeps it on target.
 
