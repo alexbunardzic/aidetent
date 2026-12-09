@@ -30,5 +30,9 @@
   { "identity": "aidetent-architectural-brief.md",
     "baselineSeal": "sha256:02034f1354535146d3aee3d797479119a7116e79377dd8b191a73d905449dd9a",
     "candidateSeal": "sha256:587b232c3c54a792d2879ba069a09f608d910cd8e67af47316d1dee44ce8fd28",
-    "reason": "The brief records the PreToolUse hook as built." }
+    "reason": "The brief records the PreToolUse hook as built." },
+  { "identity": ".aidetent/protected.json",
+    "baselineSeal": "sha256:b762bfc08747c962e0b3fbe5e77ef56f6df775b4300cd06338cb96365d4d53d0",
+    "candidateSeal": "sha256:494dfef82cb9fde79e1b5b62217fbabd462bac7d84a48c14481bbaac9c5cb2ac",
+    "reason": "Protects .github/workflows/publish.yml, which controls what is published to npm." }
 ] }
