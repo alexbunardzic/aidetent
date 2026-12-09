@@ -5,6 +5,7 @@
   "action.yml",
   "action/check.sh",
   ".github/workflows/aidetent.yml",
+  ".github/workflows/publish.yml",
   ".github/CODEOWNERS",
   ".aidetent/protected.json"
 ] }
