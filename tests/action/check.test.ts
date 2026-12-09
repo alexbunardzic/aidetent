@@ -36,6 +36,7 @@ afterAll(() => {
 interface Run {
   status: number | null;
   summary: string;
+  report: string | undefined;
 }
 
 function runAction(baseline: string, candidate: string, repo: FixtureRepo): Run {
@@ -43,6 +44,7 @@ function runAction(baseline: string, candidate: string, repo: FixtureRepo): Run 
   temps.push(dir);
   const summaryFile = path.join(dir, 'summary.md');
   fs.writeFileSync(summaryFile, '');
+  const reportFile = path.join(dir, 'aidetent-report.json');
 
   const result = spawnSync('sh', [SCRIPT], {
     encoding: 'utf8',
@@ -54,9 +56,14 @@ function runAction(baseline: string, candidate: string, repo: FixtureRepo): Run 
       BASELINE: baseline,
       CANDIDATE: candidate,
       FORMAT: 'human',
+      REPORT_FILE: reportFile,
     },
   });
-  return { status: result.status, summary: fs.readFileSync(summaryFile, 'utf8') };
+  return {
+    status: result.status,
+    summary: fs.readFileSync(summaryFile, 'utf8'),
+    report: fs.existsSync(reportFile) ? fs.readFileSync(reportFile, 'utf8') : undefined,
+  };
 }
 
 function repoWith(history: Record<string, Record<string, string>>): FixtureRepo {
@@ -92,4 +99,32 @@ test('a check that cannot run exits 2 and reports the error in the job summary',
   expect(run.status).toBe(2);
   expect(run.summary).toMatch(/AIDetent: check failed to run/);
   expect(run.summary).toMatch(/no-such-ref/);
+});
+
+test('a blocked change writes a JSON report naming both commits', () => {
+  const repo = repoWith({ base: BASELINE, candidate: { ...BASELINE, [SPEC]: 'relaxed rules\n' } });
+
+  const run = runAction(repo.shas.base, repo.shas.candidate, repo);
+
+  const report = JSON.parse(run.report ?? 'null');
+  expect(report.blocked).toBe(true);
+  expect(report.baseline).toBe(repo.shas.base);
+  expect(report.candidate).toBe(repo.shas.candidate);
+  expect(report.blocking.map((item: { identity: string }) => item.identity)).toEqual([SPEC]);
+});
+
+test('an allowed change writes a JSON report that says it was allowed', () => {
+  const repo = repoWith({ base: BASELINE, candidate: { ...BASELINE, 'README.md': 'notes\n' } });
+
+  const run = runAction(repo.shas.base, repo.shas.candidate, repo);
+
+  expect(JSON.parse(run.report ?? 'null').blocked).toBe(false);
+});
+
+test('a check that cannot run writes no JSON report', () => {
+  const repo = repoWith({ base: BASELINE });
+
+  const run = runAction(repo.shas.base, 'no-such-ref', repo);
+
+  expect(run.report).toBeUndefined();
 });

@@ -23,4 +23,15 @@ if [ -n "$GITHUB_STEP_SUMMARY" ]; then
   printf '## %s\n\n```\n%s\n```\n' "$heading" "$report" >> "$GITHUB_STEP_SUMMARY"
 fi
 
+# Keep the verdict as JSON so the action can upload it as a workflow artifact,
+# a record that outlasts the run. Only a check that ran (allowed or blocked)
+# has a verdict to keep; an error writes nothing.
+if [ -n "$REPORT_FILE" ] && [ "$status" -le 1 ]; then
+  node "$GITHUB_ACTION_PATH/dist/src/cli/main.js" check \
+    --repo "$GITHUB_WORKSPACE" \
+    --baseline "$BASELINE" \
+    --candidate "$CANDIDATE" \
+    --format json > "$REPORT_FILE"
+fi
+
 exit $status
