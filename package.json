@@ -1,6 +1,6 @@
 {
   "name": "aidetent",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Block AI coding agents from changing CLAUDE.md, specs, and settings without an owner-approved exception.",
   "keywords": [
     "claude-code",
