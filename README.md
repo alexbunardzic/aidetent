@@ -8,7 +8,7 @@ Source-available under [FSL-1.1](https://github.com/alexbunardzic/aidetent/blob/
 
 [Watch the overview video (1:42)](https://aidetent.com/aidetent-promo.mp4)
 
-> **Status: release 0.1.3.** `aidetent check` runs against a real git repository and blocks unauthorized changes to protected prose files. `classify` currently compares seals; strength grading is not built yet. A GitHub Action runs the check on pull requests, a pre-commit hook runs it on staged changes, and a Claude Code `PreToolUse` hook blocks the agent's writes to protected files. The command installs from npm (`npm install -g aidetent`). See [Status](#status) before opening issues.
+> **Status: release 0.1.4.** `aidetent check` runs against a real git repository and blocks unauthorized changes to protected prose files. `classify` currently compares seals; strength grading is not built yet. A GitHub Action runs the check on pull requests, a pre-commit hook runs it on staged changes, and a Claude Code `PreToolUse` hook blocks the agent's writes to protected files. The command installs from npm (`npm install -g aidetent`). See [Status](#status) before opening issues.
 
 ---
 
@@ -64,7 +64,7 @@ The two seals identify the file as it was and as the pull request changes it. An
        runs-on: ubuntu-latest
        steps:
          - uses: actions/checkout@v7
-         - uses: alexbunardzic/aidetent@v0.1.3
+         - uses: alexbunardzic/aidetent@v0.1.4
    ```
 
 3. Give the exceptions file an owner in `.github/CODEOWNERS`. Name at least two people, since the author of a pull request cannot approve it:
@@ -113,7 +113,7 @@ AIDetent is the referee for that boundary.
 
 ## The mental model
 
-The full design is **a differential oracle that defends a trust boundary across time — over the entire specification surface.** It compares a sealed baseline of your specification artifacts against a proposed candidate and emits a verdict on whether the encoded guarantees were **strengthened, preserved, or silently weakened** — and whether protected meta-information was **altered without authorization**. It blocks the change when guarantees erode or protected knowledge is touched without sign-off. Release 0.1.3 builds the authorization check, for prose and any other text file. Grading arrives in later releases (see [Status](#status)).
+The full design is **a differential oracle that defends a trust boundary across time — over the entire specification surface.** It compares a sealed baseline of your specification artifacts against a proposed candidate and emits a verdict on whether the encoded guarantees were **strengthened, preserved, or silently weakened** — and whether protected meta-information was **altered without authorization**. It blocks the change when guarantees erode or protected knowledge is touched without sign-off. Release 0.1.4 builds the authorization check, for prose and any other text file. Grading arrives in later releases (see [Status](#status)).
 
 Four commitments the design rests on.
 
@@ -302,10 +302,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: alexbunardzic/aidetent@v0.1.3
+      - uses: alexbunardzic/aidetent@v0.1.4
 ```
 
 The action fetches the pull request's base and head commits, builds AIDetent, and runs `aidetent check` on them. The job fails when the check exits `1` or `2`. Inputs `baseline`, `candidate` and `format` override the defaults.
+
+Each run that reaches a verdict, allowed or blocked, also saves the JSON report as a workflow artifact named `aidetent-report`, with the base and head commit SHAs. It is the record of that check. GitHub deletes artifacts after 90 days unless the repository or organization sets a different retention period, so copy the reports elsewhere if you need them for longer. A run that fails with an error saves no report.
 
 Use `pull_request_target`, not `pull_request`. On `pull_request`, GitHub runs the workflow file from the pull request itself, so a pull request can edit the workflow and turn its own check off. On `pull_request_target`, the workflow and the pinned AIDetent version come from the base branch. This is safe here because AIDetent only reads git objects from the pull request and never runs its code.
 
@@ -316,7 +318,7 @@ To make the check enforce anything, mark the `aidetent` job as a required status
 The GitHub Action builds AIDetent itself and needs no installation. The pre-commit hook and the Claude Code hook call `aidetent` from `PATH`, so install it globally on each machine that runs them:
 
 ```bash
-npm install -g aidetent@0.1.3
+npm install -g aidetent@0.1.4
 ```
 
 It needs Node 20 or later. The hooks are installed with the package, in `$(npm root -g)/aidetent/hooks`.

@@ -45,4 +45,16 @@ runs:
         BASELINE: ${{ inputs.baseline }}
         CANDIDATE: ${{ inputs.candidate }}
         FORMAT: ${{ inputs.format }}
+        REPORT_FILE: ${{ runner.temp }}/aidetent-report.json
       run: sh "$GITHUB_ACTION_PATH/action/check.sh"
+
+    # Keep the JSON verdict as a workflow artifact, a record of each check that
+    # outlasts the run. It runs when the check blocks the change too, since that
+    # is the case worth keeping; a check that could not run leaves no file.
+    - name: Keep the report
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+        name: aidetent-report
+        path: ${{ runner.temp }}/aidetent-report.json
+        if-no-files-found: ignore

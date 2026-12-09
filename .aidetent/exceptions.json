@@ -34,5 +34,13 @@
   { "identity": ".aidetent/protected.json",
     "baselineSeal": "sha256:b762bfc08747c962e0b3fbe5e77ef56f6df775b4300cd06338cb96365d4d53d0",
     "candidateSeal": "sha256:494dfef82cb9fde79e1b5b62217fbabd462bac7d84a48c14481bbaac9c5cb2ac",
-    "reason": "Protects .github/workflows/publish.yml, which controls what is published to npm." }
+    "reason": "Protects .github/workflows/publish.yml, which controls what is published to npm." },
+  { "identity": "action.yml",
+    "baselineSeal": "sha256:74cf9b2dc4b476bffbcd5755da2bf379be432127e7326d8faa1c513800dbf71d",
+    "candidateSeal": "sha256:0fb5ba9d0722db3e12a09f13c595e641dcd2264f63c070a283fb7d9c853477b6",
+    "reason": "Uploads each check's JSON report as the aidetent-report workflow artifact." },
+  { "identity": "action/check.sh",
+    "baselineSeal": "sha256:eef31bb600eab81d2d7199cfcfee3ad2d4421c87e7e423f95bdb2152095f4861",
+    "candidateSeal": "sha256:ba84d96f830f5a038d17cc801d4de524ce81cb723a89c83fc9f5fe097a02d114",
+    "reason": "Writes the JSON report to REPORT_FILE when the check reaches a verdict." }
 ] }
