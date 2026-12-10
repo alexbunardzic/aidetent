@@ -6,6 +6,8 @@ AIDetent seals the files you list. A pull request that changes one fails unless 
 
 Source-available under [FSL-1.1](https://github.com/alexbunardzic/aidetent/blob/main/LICENSE.md), converting to Apache 2.0 after two years; free to use on your own repositories.
 
+<a href="https://aidetent.com/aidetent-promo.mp4"><img src="https://aidetent.com/aidetent-promo-poster.jpg" alt="AIDetent overview video" width="240"></a>
+
 [Watch the overview video (1:42)](https://aidetent.com/aidetent-promo.mp4)
 
 > **Status: release 0.1.4.** `aidetent check` runs against a real git repository and blocks unauthorized changes to protected prose files. `classify` currently compares seals; strength grading is not built yet. A GitHub Action runs the check on pull requests, a pre-commit hook runs it on staged changes, and a Claude Code `PreToolUse` hook blocks the agent's writes to protected files. The command installs from npm (`npm install -g aidetent`). See [Status](#status) before opening issues.
