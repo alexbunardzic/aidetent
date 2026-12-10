@@ -92,6 +92,10 @@ To approve a blocked change, add an exception to `.aidetent/exceptions.json` in 
 
 The code owners' review of that file is the approval. [Running it on pull requests](#running-it-on-pull-requests) explains why the workflow uses `pull_request_target`.
 
+### Troubleshooting: the check never reports
+
+If the `aidetent` check never appears on a pull request, or the pull request waits on it indefinitely, the repository is most likely public and has no Actions policy allowing `pull_request_target`. GitHub blocks that event in public repositories without such a policy, so the workflow fails before it starts. Create the policy as described in Quickstart step 5: **Settings → Actions → Policies**, enforcement **Active** for this repository, and `pull_request_target` allowed under **Restrict events** along with every other event your workflows use. Private repositories are not affected.
+
 ---
 
 ## Why this exists
